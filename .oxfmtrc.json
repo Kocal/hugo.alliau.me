@@ -3,7 +3,7 @@
     "ignorePatterns": [
         "assets/vendor/**",
         "assets/controllers.json",
-        "config/**/*.yaml",
+        "config/**/*.{yaml,json}",
         "public/assets/**",
         "public/bundles/**",
         "tests/**",
