@@ -50,6 +50,6 @@ final class VariantClassesTest extends KernelTestCase
             'content' => '<p>Careful</p>',
         ]);
 
-        $this->assertStringContainsString('bd-l-c_yellow.600', $html);
+        $this->assertStringContainsString('bd-l-c_yellow.600', (string) $html);
     }
 }

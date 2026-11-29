@@ -115,7 +115,7 @@ final class UploadPostImageControllerTest extends WebTestCase
         $this->assertStringContainsString('/login', (string) $client->getResponse()->headers->get('Location'));
     }
 
-    public function testRequestWithoutOriginIsRedirectedToLogin(): void
+    public function testRequestWithoutOriginIsForbidden(): void
     {
         $client = $this->createAdminClient();
 
@@ -123,7 +123,7 @@ final class UploadPostImageControllerTest extends WebTestCase
             'slug' => 'my-post',
         ], $this->pngFile(), []);
 
-        $this->assertResponseRedirects('/login');
+        $this->assertResponseStatusCodeSame(403);
     }
 
     /**
