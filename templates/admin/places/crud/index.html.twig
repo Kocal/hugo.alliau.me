@@ -8,29 +8,4 @@
             v: "weekly",
         });
     </script>
-
-    <script>
-        async function initMap() {
-            const {Autocomplete} = await google.maps.importLibrary("places");
-
-            const autocomplete = new Autocomplete(document.querySelector('[name="address_autocomplete"]'), {
-                fields: [
-                    'name',
-                    'formatted_address',
-                    'address_components',
-                    'url',
-                    'icon_mask_base_uri',
-                    'types',
-                    'geometry',
-                ]
-            });
-
-            autocomplete.addListener("place_changed", () => {
-                const place = autocomplete.getPlace();
-                document.querySelector('[name="place_autocomplete"]').value = JSON.stringify(place);
-            });
-        }
-
-        initMap();
-    </script>
 {% endblock %}

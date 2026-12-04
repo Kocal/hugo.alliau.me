@@ -11,15 +11,15 @@ final class Autocomplete
 {
     /**
      * @param array<AddressComponent> $addressComponents
-     * @param array<PlaceType> $types
+     * @param array<string> $types
      */
     public function __construct(
-        public string $name,
-        public string $url,
+        public string $displayName,
+        public string $googleMapsURI,
         public string|null $formattedAddress,
-        public Geometry $geometry,
+        public Location $location,
         public array $addressComponents,
-        public string $iconMaskBaseUri,
+        public string $svgIconMaskURI,
         public array $types,
     ) {
     }
@@ -29,7 +29,7 @@ final class Autocomplete
         $country = null;
         foreach ($this->addressComponents as $addressComponent) {
             if (in_array('country', $addressComponent->types, true)) {
-                $country = $addressComponent->longName;
+                $country = $addressComponent->longText;
                 break;
             }
         }
@@ -37,7 +37,7 @@ final class Autocomplete
         $city = null;
         foreach ($this->addressComponents as $addressComponent) {
             if (in_array('locality', $addressComponent->types, true)) {
-                $city = $addressComponent->longName;
+                $city = $addressComponent->longText;
                 break;
             }
         }
@@ -45,24 +45,24 @@ final class Autocomplete
         if ($city === null) {
             foreach ($this->addressComponents as $addressComponent) {
                 if (in_array('administrative_area_level_1', $addressComponent->types, true)) {
-                    $city = $addressComponent->longName;
+                    $city = $addressComponent->longText;
                     break;
                 }
             }
         }
 
         return new CreatePlace(
-            name: $this->name,
+            name: $this->displayName,
             coordinates: [
-                $this->geometry->location->lat,
-                $this->geometry->location->lng,
+                $this->location->lat,
+                $this->location->lng,
             ],
             formattedAddress: $this->formattedAddress,
             country: $country,
             city: $city,
-            googleMapsUrl: $this->url,
-            iconMaskUri: $this->iconMaskBaseUri . '.svg',
-            types: $this->types,
+            googleMapsUrl: $this->googleMapsURI,
+            iconMaskUri: $this->svgIconMaskURI,
+            types: array_values(array_filter(array_map(PlaceType::tryFrom(...), $this->types))),
         );
     }
 }

@@ -75,22 +75,20 @@ final class PlaceCrudControllerTest extends WebTestCase
     private function toGoogleJson(Autocomplete $autocomplete): string
     {
         return json_encode([
-            'name' => $autocomplete->name,
-            'url' => $autocomplete->url,
-            'formatted_address' => $autocomplete->formattedAddress,
-            'geometry' => [
-                'location' => [
-                    'lat' => $autocomplete->geometry->location->lat,
-                    'lng' => $autocomplete->geometry->location->lng,
-                ],
+            'displayName' => $autocomplete->displayName,
+            'googleMapsURI' => $autocomplete->googleMapsURI,
+            'formattedAddress' => $autocomplete->formattedAddress,
+            'location' => [
+                'lat' => $autocomplete->location->lat,
+                'lng' => $autocomplete->location->lng,
             ],
-            'address_components' => array_map(static fn (AddressComponent $component): array => [
-                'long_name' => $component->longName,
-                'short_name' => $component->shortName,
+            'addressComponents' => array_map(static fn (AddressComponent $component): array => [
+                'longText' => $component->longText,
+                'shortText' => $component->shortText,
                 'types' => $component->types,
             ], $autocomplete->addressComponents),
-            'icon_mask_base_uri' => $autocomplete->iconMaskBaseUri,
-            'types' => array_map(static fn (PlaceType $type): string => $type->value, $autocomplete->types),
+            'svgIconMaskURI' => $autocomplete->svgIconMaskURI,
+            'types' => $autocomplete->types,
         ], \JSON_THROW_ON_ERROR);
     }
 }
