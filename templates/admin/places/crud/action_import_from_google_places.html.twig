@@ -1,15 +1,13 @@
-<form method="POST" action="{{ action.linkUrl }}" class="form-inline d-inline-flex" data-testid="import-from-google-places">
+<form method="POST" action="{{ action.linkUrl }}" class="form-inline d-inline-flex" data-testid="import-from-google-places" data-controller="google-place-import">
     <input type="hidden" name="token" value="{{ csrf_token('ea-import-from-google-places') }}" />
-    <input type="hidden" name="place_autocomplete" value="" />
+    <input type="hidden" name="place_autocomplete" value="" data-google-place-import-target="place" />
     <div class="input-group">
-        <input
+        <gmp-place-autocomplete
             name="address_autocomplete"
             style="width: 360px;"
-            class="form-control"
             placeholder="E.g.: N Seoul Tower, Seoul"
-            autocomplete="off"
-            data-1p-ignore
-        >
+            data-action="gmp-select->google-place-import#select"
+        ></gmp-place-autocomplete>
         {{ include('@EasyAdmin/crud/action.html.twig', {action: action}, with_context: false) }}
     </div>
 </form>
