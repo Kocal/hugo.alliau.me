@@ -9952,6 +9952,605 @@
                 },
                 "additionalProperties": false
             },
+            "sentry": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "dsn": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "If this value is not provided, the SDK will try to read it from the SENTRY_DSN environment variable. If that variable also does not exist, the SDK will not send any events."
+                    },
+                    "register_error_listener": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true
+                    },
+                    "register_error_handler": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true
+                    },
+                    "register_monolog_handler": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "EXPERIMENT: automatically push a Sentry handler onto every Monolog channel (requires MonologBundle)."
+                    },
+                    "logger": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "The service ID of the PSR-3 logger used to log messages coming from the SDK client. Be aware that setting the same logger of the application may create a circular loop when an event fails to be sent."
+                    },
+                    "options": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "integrations": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": []
+                            },
+                            "default_integrations": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "prefixes": {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "default": [
+                                    "%kernel.project_dir%",
+                                    ".",
+                                    "/nix/store/9xby8pi47prrphw2rnzh7ni0i0pxxvds-php-8.5.12/lib/php"
+                                ]
+                            },
+                            "sample_rate": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "maximum": 1,
+                                "description": "The sampling factor to apply to events. A value of 0 will deny sending any event, and a value of 1 will send all events."
+                            },
+                            "enable_tracing": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "traces_sample_rate": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "maximum": 1,
+                                "description": "The sampling factor to apply to transactions. A value of 0 will deny sending any transaction, and a value of 1 will send all transactions. A value of null disables tracing unless \"traces_sampler\" is set."
+                            },
+                            "traces_sampler": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "profiles_sample_rate": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "maximum": 1,
+                                "description": "The sampling factor to apply to profiles. A value of 0 will deny sending any profiles, and a value of 1 will send all profiles. Profiles are sampled in relation to traces_sample_rate"
+                            },
+                            "profiles_sampler": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "profile_session_sample_rate": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "maximum": 1,
+                                "description": "The sampling factor to apply to continuous profiling sessions. A value of 0 disables continuous profiling, and a value of 1 profiles every session."
+                            },
+                            "profile_lifecycle": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "manual",
+                                            "trace"
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "description": "Whether the continuous profiler is started and stopped manually (\"manual\") or runs while a sampled transaction is active (\"trace\")."
+                            },
+                            "enable_logs": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "log_flush_threshold": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": null
+                            },
+                            "metric_flush_threshold": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": null
+                            },
+                            "enable_metrics": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "attach_stacktrace": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "attach_metric_code_locations": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "context_lines": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0
+                            },
+                            "environment": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "%kernel.environment%"
+                            },
+                            "logger": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "spotlight": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "spotlight_url": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "release": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "%env(default::SENTRY_RELEASE)%"
+                            },
+                            "org_id": {
+                                "$ref": "#/$defs/types/integer"
+                            },
+                            "server_name": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "ignore_exceptions": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "ignore_transactions": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "trace_ignore_status_codes": {
+                                "$ref": "#/$defs/types/variable",
+                                "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599])."
+                            },
+                            "before_send": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "before_send_transaction": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "before_send_check_in": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "before_send_metrics": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "before_send_log": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "before_send_metric": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "trace_propagation_targets": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "strict_trace_continuation": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "tags": {
+                                "$ref": "#/$defs/types/object_null",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            "error_types": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "max_breadcrumbs": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0
+                            },
+                            "max_breadth": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "send_client_reports": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "before_breadcrumb": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "in_app_exclude": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": [
+                                    "%kernel.cache_dir%",
+                                    "%kernel.project_dir%/vendor",
+                                    "%kernel.build_dir%"
+                                ]
+                            },
+                            "in_app_include": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "send_default_pii": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "data_collection": {
+                                "$ref": "#/$defs/types/variable",
+                                "description": "Opts into the data collection options, which replace legacy options such as \"send_default_pii\". An empty array applies the default of every option, null keeps the legacy options even if an earlier config file opted in."
+                            },
+                            "max_value_length": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0
+                            },
+                            "transport": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "http_client": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "http_proxy": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "http_proxy_authentication": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "http_connect_timeout": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "description": "The maximum number of seconds to wait while trying to connect to a server. It works only when using the default transport."
+                            },
+                            "http_timeout": {
+                                "$ref": "#/$defs/types/number",
+                                "minimum": 0,
+                                "description": "The maximum execution time for the request+response as a whole. It works only when using the default transport."
+                            },
+                            "http_ssl_verify_peer": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "http_ssl_native_ca": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "http_compression": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "capture_silenced_errors": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
+                            "max_request_body_size": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "none",
+                                            "never",
+                                            "small",
+                                            "medium",
+                                            "always"
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ]
+                            },
+                            "class_serializers": {
+                                "$ref": "#/$defs/types/object_null",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        },
+                        "patternProperties": {
+                            "^integration$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^trace_propagation_target$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^tag$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^class_serializer$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^ignore_exception$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/variable"
+                                    }
+                                ]
+                            },
+                            "^ignore_transaction$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/variable"
+                                    }
+                                ]
+                            },
+                            "^trace_ignore_status_code$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/variable"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/variable",
+                                        "description": "The HTTP status codes of incoming requests whose transactions are not sent. Each entry is either a single status code (e.g. 404) or an inclusive range (e.g. [500, 599])."
+                                    }
+                                ]
+                            },
+                            "^prefix$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "default": [
+                                            "%kernel.project_dir%",
+                                            ".",
+                                            "/nix/store/9xby8pi47prrphw2rnzh7ni0i0pxxvds-php-8.5.12/lib/php"
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "integrations": [],
+                            "prefixes": [
+                                "%kernel.project_dir%",
+                                ".",
+                                "/nix/store/9xby8pi47prrphw2rnzh7ni0i0pxxvds-php-8.5.12/lib/php"
+                            ],
+                            "log_flush_threshold": null,
+                            "metric_flush_threshold": null,
+                            "enable_metrics": true,
+                            "environment": "%kernel.environment%",
+                            "release": "%env(default::SENTRY_RELEASE)%",
+                            "ignore_exceptions": [],
+                            "ignore_transactions": [],
+                            "trace_ignore_status_codes": [],
+                            "tags": [],
+                            "in_app_exclude": [
+                                "%kernel.cache_dir%",
+                                "%kernel.project_dir%/vendor",
+                                "%kernel.build_dir%"
+                            ],
+                            "in_app_include": [],
+                            "class_serializers": []
+                        }
+                    },
+                    "messenger": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "capture_soft_fails": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "isolate_breadcrumbs_by_message": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "isolate_context_by_message": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": true,
+                            "capture_soft_fails": true,
+                            "isolate_breadcrumbs_by_message": false,
+                            "isolate_context_by_message": false
+                        }
+                    },
+                    "tracing": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "dbal": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": true
+                                                    },
+                                                    "ignore_prepare_spans": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": false
+                                                    },
+                                                    "connections": {
+                                                        "$ref": "#/$defs/types/array_null",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    }
+                                                },
+                                                "patternProperties": {
+                                                    "^connection$": {
+                                                        "anyOf": [
+                                                            {
+                                                                "$ref": "#/$defs/types/scalar"
+                                                            },
+                                                            {
+                                                                "$ref": "#/$defs/types/array_null",
+                                                                "items": {
+                                                                    "$ref": "#/$defs/types/scalar"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": true,
+                                            "ignore_prepare_spans": false,
+                                            "connections": []
+                                        }
+                                    },
+                                    "twig": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": true
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": true
+                                        }
+                                    },
+                                    "cache": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": true
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": true
+                                        }
+                                    },
+                                    "http_client": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": true
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": true
+                                        }
+                                    },
+                                    "console": {
+                                        "$ref": "#/$defs/types/object_null",
+                                        "properties": {
+                                            "excluded_commands": {
+                                                "$ref": "#/$defs/types/array_null",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "default": [
+                                                    "messenger:consume"
+                                                ]
+                                            }
+                                        },
+                                        "patternProperties": {
+                                            "^excluded_command$": {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        },
+                                                        "default": [
+                                                            "messenger:consume"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "additionalProperties": false,
+                                        "default": {
+                                            "excluded_commands": [
+                                                "messenger:consume"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": true,
+                            "dbal": {
+                                "enabled": true,
+                                "ignore_prepare_spans": false,
+                                "connections": []
+                            },
+                            "twig": {
+                                "enabled": true
+                            },
+                            "cache": {
+                                "enabled": true
+                            },
+                            "http_client": {
+                                "enabled": true
+                            },
+                            "console": {
+                                "excluded_commands": [
+                                    "messenger:consume"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
             "serializer": {
                 "anyOf": [
                     {
@@ -12328,6 +12927,117 @@
                 },
                 "zenstruck_foundry": {
                     "$ref": "#/$defs/nodes/zenstruck_foundry"
+                }
+            },
+            "additionalProperties": false
+        },
+        "when@prod": {
+            "$ref": "#/$defs/types/object_null",
+            "properties": {
+                "asset": {
+                    "$ref": "#/$defs/nodes/asset"
+                },
+                "cache": {
+                    "$ref": "#/$defs/nodes/cache"
+                },
+                "doctrine": {
+                    "$ref": "#/$defs/nodes/doctrine"
+                },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
+                "flysystem": {
+                    "$ref": "#/$defs/nodes/flysystem"
+                },
+                "framework": {
+                    "$ref": "#/$defs/nodes/framework"
+                },
+                "http_client": {
+                    "$ref": "#/$defs/nodes/http_client"
+                },
+                "imports": true,
+                "knp_menu": {
+                    "$ref": "#/$defs/nodes/knp_menu"
+                },
+                "messenger": {
+                    "$ref": "#/$defs/nodes/messenger"
+                },
+                "monolog": {
+                    "$ref": "#/$defs/nodes/monolog"
+                },
+                "parameters": true,
+                "presta_sitemap": {
+                    "$ref": "#/$defs/nodes/presta_sitemap"
+                },
+                "property_access": {
+                    "$ref": "#/$defs/nodes/property_access"
+                },
+                "property_info": {
+                    "$ref": "#/$defs/nodes/property_info"
+                },
+                "rate_limiter": {
+                    "$ref": "#/$defs/nodes/rate_limiter"
+                },
+                "reprise": {
+                    "$ref": "#/$defs/nodes/reprise"
+                },
+                "router": {
+                    "$ref": "#/$defs/nodes/router"
+                },
+                "security": {
+                    "$ref": "#/$defs/nodes/security"
+                },
+                "sentry": {
+                    "$ref": "#/$defs/nodes/sentry"
+                },
+                "serializer": {
+                    "$ref": "#/$defs/nodes/serializer"
+                },
+                "services": true,
+                "stimulus": {
+                    "$ref": "#/$defs/nodes/stimulus"
+                },
+                "translation": {
+                    "$ref": "#/$defs/nodes/translation"
+                },
+                "turbo": {
+                    "$ref": "#/$defs/nodes/turbo"
+                },
+                "twig": {
+                    "$ref": "#/$defs/nodes/twig"
+                },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
+                "twig_extra": {
+                    "$ref": "#/$defs/nodes/twig_extra"
+                },
+                "type_info": {
+                    "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
+                },
+                "ux_css": {
+                    "$ref": "#/$defs/nodes/ux_css"
+                },
+                "ux_icons": {
+                    "$ref": "#/$defs/nodes/ux_icons"
+                },
+                "ux_image": {
+                    "$ref": "#/$defs/nodes/ux_image"
+                },
+                "ux_map": {
+                    "$ref": "#/$defs/nodes/ux_map"
+                },
+                "validation": {
+                    "$ref": "#/$defs/nodes/validation"
+                },
+                "valinor": {
+                    "$ref": "#/$defs/nodes/valinor"
+                },
+                "web_link": {
+                    "$ref": "#/$defs/nodes/web_link"
                 }
             },
             "additionalProperties": false
