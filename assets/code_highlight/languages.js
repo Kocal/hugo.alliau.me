@@ -11,6 +11,7 @@ const loaders = {
     shellscript: () => import("@shikijs/langs/shellscript"),
     sql: () => import("@shikijs/langs/sql"),
     twig: () => import("@shikijs/langs/twig"),
+    typescript: () => import("@shikijs/langs/typescript"),
     yaml: () => import("@shikijs/langs/yaml"),
 };
 
@@ -21,6 +22,7 @@ const aliases = {
     md: "markdown",
     sh: "shellscript",
     shell: "shellscript",
+    ts: "typescript",
     yml: "yaml",
     zsh: "shellscript",
 };

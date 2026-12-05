@@ -8,6 +8,8 @@ describe("resolveLanguage", () => {
         ["shell", "shellscript"],
         ["sh", "shellscript"],
         ["js", "javascript"],
+        ["ts", "typescript"],
+        ["typescript", "typescript"],
         ["dotenv", "dotenv"],
         ["markdown", "markdown"],
         ["caddyfile", null],
