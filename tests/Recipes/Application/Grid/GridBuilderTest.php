@@ -26,7 +26,7 @@ final class GridBuilderTest extends TestCase
 {
     public function testEmptyContentProducesAnEmptyGrid(): void
     {
-        $grid = (new GridBuilder())(new RecipeContent());
+        $grid = new GridBuilder()(new RecipeContent());
 
         $this->assertSame([], $grid->rows);
         $this->assertSame(1, $grid->columnCount);
@@ -34,7 +34,7 @@ final class GridBuilderTest extends TestCase
 
     public function testASingleIngredientProducesOneRowAndOneColumn(): void
     {
-        $grid = (new GridBuilder())(new RecipeContent([new Ingredient('i1', 'de sel')]));
+        $grid = new GridBuilder()(new RecipeContent([new Ingredient('i1', 'de sel')]));
 
         $this->assertCount(1, $grid->rows);
         $this->assertSame(1, $grid->columnCount);
@@ -51,7 +51,7 @@ final class GridBuilderTest extends TestCase
             ]),
         ]);
 
-        $grid = (new GridBuilder())($content);
+        $grid = new GridBuilder()($content);
 
         $this->assertSame(2, $grid->columnCount);
         $this->assertCount(2, $grid->rows);
@@ -62,7 +62,7 @@ final class GridBuilderTest extends TestCase
 
     public function testTheUdonRecipeMatchesTheReferenceLayout(): void
     {
-        $grid = (new GridBuilder())($this->udon());
+        $grid = new GridBuilder()($this->udon());
 
         $this->assertSame(7, $grid->columnCount);
         $this->assertCount(13, $grid->rows);
@@ -82,7 +82,7 @@ final class GridBuilderTest extends TestCase
 
     public function testTheUdonRecipePlacesEachStepInTheExpectedColumn(): void
     {
-        $grid = (new GridBuilder())($this->udon());
+        $grid = new GridBuilder()($this->udon());
 
         $expected = [
             's_beans' => [
@@ -156,7 +156,7 @@ final class GridBuilderTest extends TestCase
 
     public function testTheUdonRecipeOrdersIngredientsByDepthFirstTraversal(): void
     {
-        $grid = (new GridBuilder())($this->udon());
+        $grid = new GridBuilder()($this->udon());
 
         $labels = [];
         foreach ($grid->rows as $row) {
@@ -177,7 +177,7 @@ final class GridBuilderTest extends TestCase
 
     public function testGapsFillTheDistanceToTheParentColumn(): void
     {
-        $grid = (new GridBuilder())($this->udon());
+        $grid = new GridBuilder()($this->udon());
 
         $gaps = [];
         foreach ($grid->rows as $rowIndex => $row) {

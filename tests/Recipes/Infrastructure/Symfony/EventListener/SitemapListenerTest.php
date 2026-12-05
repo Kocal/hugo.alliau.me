@@ -44,7 +44,7 @@ final class SitemapListenerTest extends TestCase
 
         $event = new SitemapPopulateEvent($container, $urlGenerator);
 
-        (new SitemapListener($repository))($event);
+        new SitemapListener($repository)($event);
 
         $this->assertSame([
             'recipes' => [
