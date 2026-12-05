@@ -72,6 +72,57 @@ final class PlaceCrudControllerTest extends WebTestCase
         ], $places[0]->getTypes());
     }
 
+    public function testItImportsAPlaceWhoseAddressComponentsHaveNoText(): void
+    {
+        $client = self::createClient();
+        $client->loginUser(UserFactory::createOne([
+            'roles' => ['ROLE_ADMIN'],
+        ]));
+        $crawler = $client->request(Request::METHOD_GET, '/admin/place');
+        $form = $crawler->filter('[data-testid="import-from-google-places"]')
+            ->form();
+        $googleJson = json_encode([
+            'displayName' => 'N Seoul Tower',
+            'googleMapsURI' => 'https://maps.google.com/?cid=6699200636580889253',
+            'formattedAddress' => null,
+            'location' => [
+                'lat' => 37.5511694,
+                'lng' => 126.9882266,
+            ],
+            'addressComponents' => [
+                [
+                    'longText' => null,
+                    'shortText' => null,
+                    'types' => ['premise'],
+                ],
+                [
+                    'longText' => 'Seoul',
+                    'shortText' => null,
+                    'types' => ['administrative_area_level_1', 'political'],
+                ],
+                [
+                    'longText' => 'Corée du Sud',
+                    'shortText' => null,
+                    'types' => ['country', 'political'],
+                ],
+            ],
+            'svgIconMaskURI' => 'https://maps.gstatic.com/mapfiles/place_api/icons/v2/generic_pinlet.svg',
+            'types' => ['tourist_attraction'],
+        ], \JSON_THROW_ON_ERROR);
+
+        $client->submit($form, [
+            'place_autocomplete' => $googleJson,
+        ]);
+
+        self::assertResponseRedirects();
+        $places = self::getContainer()->get(PlaceRepository::class)->findAll();
+        $this->assertCount(1, $places);
+        $address = $places[0]->getAddress();
+        $this->assertNotNull($address);
+        $this->assertSame('Seoul', $address->getCity());
+        $this->assertSame('Corée du Sud', $address->getCountry());
+    }
+
     private function toGoogleJson(Autocomplete $autocomplete): string
     {
         return json_encode([

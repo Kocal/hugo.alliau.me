@@ -10,8 +10,8 @@ final readonly class AddressComponent
      * @param array<string> $types
      */
     public function __construct(
-        public string $longText,
-        public string $shortText,
+        public string|null $longText,
+        public string|null $shortText,
         public array $types,
     ) {
     }
