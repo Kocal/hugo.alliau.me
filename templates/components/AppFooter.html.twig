@@ -103,7 +103,22 @@
             justifyContent: 'center',
             px: '2',
         }) }}">
-            <blockquote class="{{ css({
+            {% set quotes = [
+                "Don't forget about DX!",
+                "Eat 5 fruits and vegetables a day.",
+                "When you read this, I may be enjoying a nice meal.",
+                "Faites-mieux !",
+                "Glory to DDD and CQRS!",
+                "Do not fear contributing to open source, even the smallest contributions count!",
+                "I'm probably working on Symfony UX right now.",
+                "Rest in peace, Ryan ❤️",
+                "Free Palestine! 🇵🇸",
+                "Free Ukraine! 🇺🇦",
+                "Not using PHPStan, PHP-CS-Fixer, or Rector? What are you waiting for?",
+                "Symfony! Symfony! Symfony!",
+                "Keep your dependencies up to date!",
+            ] %}
+            <blockquote data-controller="random-quote" data-random-quote-quotes-value="{{ quotes|json_encode }}" class="{{ css({
                 display: {_empty: 'none'},
                 maxW: 'sm',
                 textAlign: 'center',
@@ -118,25 +133,6 @@
                     content: '"”"',
                 },
             }) }}"></blockquote>
-            <script>
-                const quotes = [
-                    "Don't forget about DX!",
-                    "Eat 5 fruits and vegetables a day.",
-                    "When you read this, I may be enjoying a nice meal.",
-                    "Faites-mieux !",
-                    "Glory to DDD and CQRS!",
-                    "Do not fear contributing to open source, even the smallest contributions count!",
-                    "I'm probably working on Symfony UX right now.",
-                    "Rest in peace, Ryan ❤️",
-                    "Free Palestine! 🇵🇸",
-                    "Free Ukraine! 🇺🇦",
-                    "Not using PHPStan, PHP-CS-Fixer, or Rector? What are you waiting for?",
-                    "Symfony! Symfony! Symfony!",
-                    "Keep your dependencies up to date!",
-                ];
-
-                document.currentScript.previousElementSibling.textContent = quotes[Math.floor(Math.random() * quotes.length)];
-            </script>
         </div>
     </div>
     <div class="{{ css({

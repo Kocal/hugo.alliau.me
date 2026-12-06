@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@hotwired/turbo@8.0.23': 94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5
+
 importers:
 
   .:
@@ -61,7 +64,7 @@ importers:
         version: 3.2.2
       '@hotwired/turbo':
         specifier: ^8.0.23
-        version: 8.0.23
+        version: 8.0.23(patch_hash=94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5)
       '@lezer/common':
         specifier: ^1.5.2
         version: 1.5.2
@@ -85,7 +88,7 @@ importers:
         version: file:vendor/symfony/ux-leaflet-map/assets(@hotwired/stimulus@3.2.2)(leaflet@1.9.4)
       '@symfony/ux-turbo':
         specifier: file:vendor/symfony/ux-turbo/assets
-        version: file:vendor/symfony/ux-turbo/assets(@hotwired/stimulus@3.2.2)(@hotwired/turbo@8.0.23)
+        version: file:vendor/symfony/ux-turbo/assets(@hotwired/stimulus@3.2.2)(@hotwired/turbo@8.0.23(patch_hash=94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5))
       codemirror:
         specifier: ^6.0.2
         version: 6.0.2
@@ -1381,7 +1384,7 @@ snapshots:
 
   '@hotwired/stimulus@3.2.2': {}
 
-  '@hotwired/turbo@8.0.23': {}
+  '@hotwired/turbo@8.0.23(patch_hash=94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5)': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -1690,10 +1693,10 @@ snapshots:
       '@hotwired/stimulus': 3.2.2
       leaflet: 1.9.4
 
-  '@symfony/ux-turbo@file:vendor/symfony/ux-turbo/assets(@hotwired/stimulus@3.2.2)(@hotwired/turbo@8.0.23)':
+  '@symfony/ux-turbo@file:vendor/symfony/ux-turbo/assets(@hotwired/stimulus@3.2.2)(@hotwired/turbo@8.0.23(patch_hash=94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5))':
     dependencies:
       '@hotwired/stimulus': 3.2.2
-      '@hotwired/turbo': 8.0.23
+      '@hotwired/turbo': 8.0.23(patch_hash=94cbdc23a3e863c5b8d1e3546c97f9ecb66811096f4f7ca50f5d0d97e305bac5)
 
   '@types/chai@5.2.3':
     dependencies:
