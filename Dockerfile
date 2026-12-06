@@ -116,6 +116,7 @@ RUN composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scri
 
 # install JS dependencies (the file: UX packages resolve into vendor/, so this must run after composer install)
 COPY --link package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --link patches/ patches/
 RUN pnpm install --frozen-lockfile
 
 # copy sources

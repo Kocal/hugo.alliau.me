@@ -1,0 +1,60 @@
+diff --git a/dist/turbo.es2017-esm.js b/dist/turbo.es2017-esm.js
+index 086945c48bda30a076be07b1de22ac76d9e1c633..53f88998f301fdbe82e1b410683c73ab0678adcf 100644
+--- a/dist/turbo.es2017-esm.js
++++ b/dist/turbo.es2017-esm.js
+@@ -453,11 +453,15 @@ function doesNotTargetIFrame(name) {
+   }
+ }
+ 
++function getLinkHrefString(link) {
++  return link.getAttribute("href") ?? link.getAttribute("xlink:href") ?? ""
++}
++
+ function findLinkFromClickTarget(target) {
+   const link = findClosestRecursively(target, "a[href], a[xlink\\:href]");
+ 
+   if (!link) return null
+-  if (link.href.startsWith("#")) return null
++  if (getLinkHrefString(link).startsWith("#")) return null
+   if (link.hasAttribute("download")) return null
+ 
+   const linkTarget = link.getAttribute("target");
+@@ -4767,7 +4771,7 @@ const unfetchableLink = (link) => {
+ };
+ 
+ const linkToTheSamePage = (link) => {
+-  return (link.pathname + link.search === document.location.pathname + document.location.search) || link.href.startsWith("#")
++  return (link.pathname + link.search === document.location.pathname + document.location.search) || getLinkHrefString(link).startsWith("#")
+ };
+ 
+ const linkOptsOut = (link) => {
+diff --git a/dist/turbo.es2017-umd.js b/dist/turbo.es2017-umd.js
+index 120ed1143f94befab2e3ff58a30f8f369d2b1399..ce6cf225d9845c6e45e563b721a2cfff45dbbfd4 100644
+--- a/dist/turbo.es2017-umd.js
++++ b/dist/turbo.es2017-umd.js
+@@ -459,11 +459,15 @@ Copyright © 2026 37signals LLC
+     }
+   }
+ 
++  function getLinkHrefString(link) {
++    return link.getAttribute("href") ?? link.getAttribute("xlink:href") ?? ""
++  }
++
+   function findLinkFromClickTarget(target) {
+     const link = findClosestRecursively(target, "a[href], a[xlink\\:href]");
+ 
+     if (!link) return null
+-    if (link.href.startsWith("#")) return null
++    if (getLinkHrefString(link).startsWith("#")) return null
+     if (link.hasAttribute("download")) return null
+ 
+     const linkTarget = link.getAttribute("target");
+@@ -4773,7 +4777,7 @@ Copyright © 2026 37signals LLC
+   };
+ 
+   const linkToTheSamePage = (link) => {
+-    return (link.pathname + link.search === document.location.pathname + document.location.search) || link.href.startsWith("#")
++    return (link.pathname + link.search === document.location.pathname + document.location.search) || getLinkHrefString(link).startsWith("#")
+   };
+ 
+   const linkOptsOut = (link) => {
