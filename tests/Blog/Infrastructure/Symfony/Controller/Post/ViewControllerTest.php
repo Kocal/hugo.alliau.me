@@ -110,4 +110,39 @@ final class ViewControllerTest extends WebTestCase
         $this->assertSelectorExists(sprintf('meta[property="twitter:image"][content="%s"]', $expected));
         $this->assertStringContainsString(sprintf('"url":"%s"', $expected), (string) $client->getResponse()->getContent());
     }
+
+    public function testPostWithSeveralHeadingsShowsATableOfContents(): void
+    {
+        $client = self::createClient();
+        PostFactory::createOne([
+            'slug' => 'post-with-headings',
+            'status' => PostStatus::PUBLISHED,
+            'publishedAt' => new \DateTimeImmutable('-1 day'),
+            'content' => "## One\n\nText\n\n## Two\n\n### Three",
+        ]);
+
+        $crawler = $client->request(Request::METHOD_GET, '/blog/posts/post-with-headings');
+
+        $this->assertResponseIsSuccessful();
+        $links = $crawler->filter('[data-testid="toc-aside"] [data-testid="toc-link"]');
+        $this->assertCount(3, $links);
+        $this->assertSame('#content-One', $links->first()->attr('href'));
+        $this->assertSame('Three', trim($links->last()->text()));
+    }
+
+    public function testPostWithASingleHeadingHasNoTableOfContents(): void
+    {
+        $client = self::createClient();
+        PostFactory::createOne([
+            'slug' => 'post-with-one-heading',
+            'status' => PostStatus::PUBLISHED,
+            'publishedAt' => new \DateTimeImmutable('-1 day'),
+            'content' => "## Only\n\nText",
+        ]);
+
+        $crawler = $client->request(Request::METHOD_GET, '/blog/posts/post-with-one-heading');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(0, $crawler->filter('[data-testid="toc-link"]'));
+    }
 }

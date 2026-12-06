@@ -6,6 +6,7 @@ namespace App\Shared\Infrastructure\Markdown;
 
 use App\Shared\Domain\Markdown\MarkdownConverter;
 use App\Shared\Domain\Markdown\MarkdownDocument;
+use App\Shared\Domain\Markdown\MarkdownHeading;
 use App\Shared\Infrastructure\Markdown\Extension\CodeBlockHighlight\Renderer\CodeBlockRenderer;
 use App\Shared\Infrastructure\Markdown\Extension\CustomContainer\CustomContainerExtension;
 use App\Shared\Infrastructure\Markdown\Extension\GitHubEmojis\GitHubEmojisExtension;
@@ -15,12 +16,15 @@ use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\Attributes\AttributesExtension;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\CommonMark\Node\Block\FencedCode;
+use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 use League\CommonMark\Extension\CommonMark\Node\Inline\Image;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\Node\Block\Document;
 use League\CommonMark\Node\Node;
 use League\CommonMark\Node\Query;
+use League\CommonMark\Node\RawMarkupContainerInterface;
+use League\CommonMark\Node\StringContainerHelper;
 use League\CommonMark\Parser\MarkdownParser;
 use League\CommonMark\Renderer\HtmlRenderer;
 use Psr\Link\LinkInterface;
@@ -76,7 +80,35 @@ final readonly class LeagueCommonMarkMarkdownConverter implements MarkdownConver
         return new MarkdownDocument(
             renderedContent: $renderedContent,
             webLinks: $this->getWebLinks($document),
+            headings: $this->getHeadings($document),
         );
+    }
+
+    /**
+     * @return list<MarkdownHeading>
+     */
+    private function getHeadings(Document $document): array
+    {
+        $headings = [];
+
+        foreach (new Query()->where(Query::type(Heading::class))->findAll($document) as $heading) {
+            if (! $heading instanceof Heading || ! \in_array($heading->getLevel(), [2, 3], true)) {
+                continue;
+            }
+
+            $id = $heading->data->get('attributes/id', null);
+            if (! \is_string($id)) {
+                continue;
+            }
+
+            $headings[] = new MarkdownHeading(
+                level: $heading->getLevel(),
+                id: $id,
+                text: trim(StringContainerHelper::getChildText($heading, [RawMarkupContainerInterface::class])),
+            );
+        }
+
+        return $headings;
     }
 
     /**

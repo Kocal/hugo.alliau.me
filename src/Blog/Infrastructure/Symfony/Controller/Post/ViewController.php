@@ -77,6 +77,7 @@ final class ViewController extends AbstractController
         return $this->render('blog/posts/view/index.html.twig', [
             'post' => $post,
             'rendered_content' => $markdownDocument->renderedContent,
+            'headings' => $markdownDocument->headings,
         ], $response);
     }
 }

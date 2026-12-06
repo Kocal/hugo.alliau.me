@@ -1,0 +1,37 @@
+{% props headings, link_action = null %}
+
+<nav{{ attributes.defaults({'aria-label': 'blog.post.toc.title'|trans}) }}>
+    <ol data-table-of-contents-list class="{{ css({
+        display: 'flex',
+        flexDirection: 'column',
+        fontSize: 'sm',
+    }) }}">
+        {% for heading in headings %}
+            <li>
+                <a
+                    href="#{{ heading.id }}"
+                    data-testid="toc-link"
+                    data-table-of-contents-target="link"
+                    {% if link_action %}data-action="{{ link_action }}"{% endif %}
+                    class="{{ css({
+                        display: 'block',
+                        py: '1',
+                        pe: '2',
+                        ps: heading.level == 3 ? '6' : '3',
+                        borderInlineStartWidth: 2,
+                        borderColor: 'transparent',
+                        color: 'fg.muted',
+                        lineHeight: 'snug',
+                        transition: 'colors',
+                        _hover: {color: 'fg'},
+                        '&:is(:target-current, .is-current)': {
+                            color: 'accent.fg',
+                            borderColor: 'accent',
+                            fontWeight: 'medium',
+                        },
+                    }) }}"
+                >{{ heading.text }}</a>
+            </li>
+        {% endfor %}
+    </ol>
+</nav>

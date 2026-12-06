@@ -204,6 +204,10 @@ footer:
 blog:
     meta_description: Blog technique de Hugo Alliaume, développeur web full-stack et contributeur open source.
     published_at: Date de publication
+    post:
+        toc:
+            title: Sur cette page
+            back_to_top: Retour en haut
     tags:
         title: Tags
         posts_tagged: "Articles avec le tag « {tag} »"
