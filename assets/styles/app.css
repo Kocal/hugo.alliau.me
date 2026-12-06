@@ -6,6 +6,20 @@
     --terminal-border-radius: var(--radii-lg);
     --global-font-body: var(--fonts-sans);
     --global-font-mono: var(--fonts-mono);
+    --header-height: calc(5.25rem + 1px);
+    --subheader-height: 0px;
+}
+
+@media screen and (min-width: 40rem) {
+    :root {
+        --header-height: calc(3.5rem + 1px);
+    }
+}
+
+@media screen and (width < 64rem) {
+    :root:has([data-table-of-contents-bar]) {
+        --subheader-height: calc(3rem + 1px);
+    }
 }
 
 @layer base {
@@ -345,5 +359,11 @@
     .is-done {
         opacity: 0.45;
         text-decoration: line-through;
+    }
+}
+
+@layer components {
+    [data-table-of-contents-list] {
+        scroll-target-group: auto;
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Shared\Infrastructure\Markdown;
 
+use App\Shared\Domain\Markdown\MarkdownHeading;
 use App\Shared\Infrastructure\Markdown\Extension\Image\Exception\MissingImageDimensionsException;
 use App\Shared\Infrastructure\Markdown\Extension\Image\Renderer\ObjectKeyImageRenderer;
 use App\Shared\Infrastructure\Markdown\LeagueCommonMarkMarkdownConverter;
@@ -140,6 +141,50 @@ final class LeagueCommonMarkMarkdownConverterTest extends TestCase
         $document = $converter('![c](posts-assets/a/c.png){width=10 height=10}');
 
         $this->assertCount(0, $document->webLinks);
+    }
+
+    public function testHeadingsListsLevelTwoAndThreeWithTheirIds(): void
+    {
+        $converter = $this->converter();
+
+        $document = $converter("# Title\n\n## Intro\n\n### Sub `code`\n\n#### Deep");
+
+        $this->assertEquals([
+            new MarkdownHeading(2, 'content-Intro', 'Intro'),
+            new MarkdownHeading(3, 'content-Sub-code', 'Sub code'),
+        ], $document->headings);
+    }
+
+    public function testHeadingsWithTheSameTextKeepUniqueIds(): void
+    {
+        $converter = $this->converter();
+
+        $document = $converter("## Usage\n\n## Usage");
+
+        $this->assertEquals([
+            new MarkdownHeading(2, 'content-Usage', 'Usage'),
+            new MarkdownHeading(2, 'content-Usage-1', 'Usage'),
+        ], $document->headings);
+    }
+
+    public function testHeadingTextDropsLinkUrls(): void
+    {
+        $converter = $this->converter();
+
+        $document = $converter('## See [the docs](https://example.com)');
+
+        $this->assertEquals([
+            new MarkdownHeading(2, 'content-See-the-docs', 'See the docs'),
+        ], $document->headings);
+    }
+
+    public function testDocumentWithoutHeadingsHasNoHeadings(): void
+    {
+        $converter = $this->converter();
+
+        $document = $converter('Just a paragraph.');
+
+        $this->assertSame([], $document->headings);
     }
 
     private function converter(): LeagueCommonMarkMarkdownConverter

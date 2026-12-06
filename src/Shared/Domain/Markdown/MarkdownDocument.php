@@ -14,7 +14,11 @@ final readonly class MarkdownDocument
         /**
          * @var array<LinkInterface|EvolvableLinkInterface>
          */
-        public array $webLinks = []
+        public array $webLinks = [],
+        /**
+         * @var list<MarkdownHeading>
+         */
+        public array $headings = [],
     ) {
     }
 }

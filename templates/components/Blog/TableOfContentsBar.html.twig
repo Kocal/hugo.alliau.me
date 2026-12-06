@@ -1,0 +1,70 @@
+{% props headings %}
+
+<div data-table-of-contents-bar{{ attributes.defaults({class: css({
+    display: {base: 'block', lg: 'none', _print: 'none'},
+    position: 'sticky',
+    top: '[var(--header-height)]',
+    zIndex: 30,
+    borderBottomWidth: 1,
+    borderColor: 'border.subtle',
+    bgColor: 'bg.canvas/70',
+    backdropFilter: '[blur(12px)]',
+})}) }}>
+    <div class="{{ css({
+        w: 'full',
+        maxW: {base: 'full', sm: 'breakpoint-md'},
+        mx: 'auto',
+        px: '2',
+        display: 'flex',
+        justifyContent: 'flex-end',
+    }) }}">
+        <button type="button" popovertarget="table-of-contents-popover" class="{{ css({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '1',
+            h: '12',
+            fontSize: 'sm',
+            fontWeight: 'medium',
+            color: 'fg.secondary',
+            cursor: 'pointer',
+            _hover: {color: 'fg.hover'},
+        }) }}">
+            {{ 'blog.post.toc.title'|trans }}
+            <twig:ux:icon name="lucide:chevron-down" aria-hidden="true" class="{{ css({w: '4', h: '4'}) }}" />
+        </button>
+    </div>
+
+    <div id="table-of-contents-popover" popover data-table-of-contents-target="popover" data-action="toggle->table-of-contents#scheduleSync" class="{{ css({
+        position: 'fixed',
+        inset: 'auto',
+        top: '[calc(var(--header-height) + var(--subheader-height))]',
+        insetInline: '2',
+        m: '0',
+        w: 'auto',
+        maxW: 'breakpoint-md',
+        mx: {sm: 'auto'},
+        maxH: '[calc(100dvh - var(--header-height) - var(--subheader-height) - 1rem)]',
+        overflowY: 'auto',
+        p: '3',
+        color: 'fg',
+        bgColor: 'bg.surface',
+        borderWidth: 1,
+        borderColor: 'border',
+        rounded: 'lg',
+        shadow: 'lg',
+    }) }}">
+        <a href="#top" data-action="table-of-contents#close" class="{{ css({
+            display: 'block',
+            px: '3',
+            pb: '2',
+            mb: '2',
+            fontSize: 'sm',
+            fontWeight: 'medium',
+            color: 'accent.fg',
+            borderBottomWidth: 1,
+            borderColor: 'border.subtle',
+        }) }}">{{ 'blog.post.toc.back_to_top'|trans }}</a>
+
+        <twig:Blog:TableOfContents headings="{{ headings }}" link_action="table-of-contents#close" />
+    </div>
+</div>
