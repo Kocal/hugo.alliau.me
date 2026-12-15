@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Shared\Infrastructure\Markdown\Extension\Image\Exception;
 
-final class MissingImageDimensionsException extends \InvalidArgumentException
+use App\Shared\Domain\Markdown\InvalidMarkdownException;
+
+final class MissingImageDimensionsException extends \InvalidArgumentException implements InvalidMarkdownException
 {
     public static function forUrl(string $url): self
     {

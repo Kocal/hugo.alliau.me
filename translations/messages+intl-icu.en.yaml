@@ -274,3 +274,8 @@ unit:
     drop: "{count, plural, one {drop} other {drops}}"
     can: "{count, plural, one {can} other {cans}}"
     pack: "{count, plural, one {pack} other {packs}}"
+
+markdown:
+    chart:
+        show_data: Show the data
+        value: Value

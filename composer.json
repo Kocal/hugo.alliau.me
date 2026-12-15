@@ -46,6 +46,7 @@
         "symfony/stimulus-bundle": "^3.4",
         "symfony/twig-bundle": "8.2.*",
         "symfony/uid": "8.2.*",
+        "symfony/ux-chartjs": "^3.9",
         "symfony/ux-css": "3.x-dev@dev",
         "symfony/ux-icons": "^3.4",
         "symfony/ux-image": "^3.7",

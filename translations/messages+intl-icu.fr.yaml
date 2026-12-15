@@ -274,3 +274,8 @@ unit:
     drop: "{count, plural, one {goutte} other {gouttes}}"
     can: "{count, plural, one {boîte} other {boîtes}}"
     pack: "{count, plural, one {sachet} other {sachets}}"
+
+markdown:
+    chart:
+        show_data: Voir les données
+        value: Valeur

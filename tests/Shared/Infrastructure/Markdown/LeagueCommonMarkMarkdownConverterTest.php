@@ -11,6 +11,7 @@ use App\Shared\Infrastructure\Markdown\LeagueCommonMarkMarkdownConverter;
 use App\Tests\Shared\Infrastructure\Double\Image\QueryStringProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Symfony\UX\Chartjs\Builder\ChartBuilder;
 use Symfony\UX\Image\ImagePresets;
 use Symfony\UX\Image\ImageUrlGenerator;
 use Symfony\UX\Image\Renderer\ImageRenderer;
@@ -200,6 +201,6 @@ final class LeagueCommonMarkMarkdownConverterTest extends TestCase
         $renderer = new ImageRenderer($provider, new LayoutResolver(), ['webp'], $urlGenerator, $presets);
         $twig = new \Twig\Environment(new \Twig\Loader\ArrayLoader([]));
 
-        return new LeagueCommonMarkMarkdownConverter($twig, $renderer);
+        return new LeagueCommonMarkMarkdownConverter($twig, $renderer, new ChartBuilder());
     }
 }

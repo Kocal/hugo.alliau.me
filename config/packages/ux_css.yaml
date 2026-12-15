@@ -177,3 +177,11 @@ ux_css:
                 tip: { base: '{colors.green.600}', _dark: '{colors.green.300}' }
                 warning: { base: '{colors.yellow.600}', _dark: '{colors.yellow.300}' }
                 danger: { base: '{colors.red.600}', _dark: '{colors.red.300}' }
+            # Chart series, in this order: it passes the colorblind checks between adjacent series
+            chart:
+                1: { base: '{colors.primary.600}', _dark: '{colors.primary.500}' }
+                2: { base: '{colors.blue.600}', _dark: '{colors.blue.500}' }
+                3: { base: '{colors.amber.600}', _dark: '{colors.amber.600}' }
+                4: { base: '{colors.teal.600}', _dark: '{colors.teal.600}' }
+                5: { base: '{colors.violet.600}', _dark: '{colors.violet.500}' }
+                6: { base: '{colors.lime.600}', _dark: '{colors.lime.600}' }

@@ -333,6 +333,9 @@
             "ref": "0df5844274d871b37fc3816c57a768ffc60a43a5"
         }
     },
+    "symfony/ux-chartjs": {
+        "version": "v3.9.0"
+    },
     "symfony/ux-css": {
         "version": "3.x-dev"
     },

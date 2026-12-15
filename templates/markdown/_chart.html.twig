@@ -1,0 +1,60 @@
+<figure
+    class="{{ css({
+        my: '6',
+        p: '4',
+        rounded: 'sm',
+        borderWidth: 1,
+        borderColor: 'border',
+        bgColor: 'bg.surface',
+        color: 'fg.muted',
+        fontFamily: 'sans',
+    }) }}"
+    data-controller="chart-theme"
+    data-action="chartjs:init->chart-theme#chartInit"
+    data-testid="markdown-chart"
+>
+    <div class="{{ css({
+        position: 'relative',
+        width: 'full',
+        minHeight: '64',
+    }) }}" style="aspect-ratio: {{ aspect_ratio }}">
+        {{ render_chart(chart, {
+            role: 'img',
+            'aria-label': title,
+        }) }}
+    </div>
+    {% if table %}
+        <details class="{{ css({
+            mt: '4',
+            fontSize: 'sm',
+        }) }}">
+            <summary class="{{ css({
+                cursor: 'pointer',
+                width: '[fit-content]',
+            }) }}">{{ 'markdown.chart.show_data'|trans }}</summary>
+            <table data-testid="markdown-chart-table">
+                <caption class="{{ css({
+                    srOnly: true,
+                }) }}">{{ title }}</caption>
+                <thead>
+                    <tr>
+                        <td></td>
+                        {% for column in table.columns %}
+                            <th scope="col">{{ column is same as('') ? 'markdown.chart.value'|trans : column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in table.rows %}
+                        <tr>
+                            <th scope="row">{{ row.label }}</th>
+                            {% for value in row.values %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    {% endif %}
+</figure>

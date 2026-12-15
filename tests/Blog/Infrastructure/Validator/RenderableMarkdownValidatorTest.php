@@ -6,9 +6,11 @@ namespace App\Tests\Blog\Infrastructure\Validator;
 
 use App\Blog\Infrastructure\Validator\RenderableMarkdown;
 use App\Blog\Infrastructure\Validator\RenderableMarkdownValidator;
+use App\Shared\Infrastructure\Markdown\Extension\Chart\Exception\InvalidChartException;
 use App\Shared\Infrastructure\Markdown\Extension\Image\Exception\MissingImageDimensionsException;
 use App\Tests\Blog\Infrastructure\Double\Markdown\ThrowingMarkdownConverter;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 /**
@@ -16,6 +18,7 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
  */
 #[CoversClass(RenderableMarkdownValidator::class)]
 #[CoversClass(RenderableMarkdown::class)]
+#[UsesClass(InvalidChartException::class)]
 final class RenderableMarkdownValidatorTest extends ConstraintValidatorTestCase
 {
     private ThrowingMarkdownConverter $converter;
@@ -28,6 +31,18 @@ final class RenderableMarkdownValidatorTest extends ConstraintValidatorTestCase
         $this->validator = $this->createValidator();
         $this->validator->initialize($this->context);
         $this->validator->validate('![x](posts-assets/a/b.png)', new RenderableMarkdown());
+
+        $this->buildViolation($exception->getMessage())->assertRaised();
+    }
+
+    public function testInvalidChartAddsAViolationWithTheExceptionMessage(): void
+    {
+        $exception = InvalidChartException::missingTitle();
+        $this->converter = new ThrowingMarkdownConverter($exception);
+        $this->validator = $this->createValidator();
+        $this->validator->initialize($this->context);
+
+        $this->validator->validate("```chart\n{}\n```", new RenderableMarkdown());
 
         $this->buildViolation($exception->getMessage())->assertRaised();
     }

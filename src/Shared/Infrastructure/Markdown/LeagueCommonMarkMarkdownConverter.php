@@ -7,6 +7,7 @@ namespace App\Shared\Infrastructure\Markdown;
 use App\Shared\Domain\Markdown\MarkdownConverter;
 use App\Shared\Domain\Markdown\MarkdownDocument;
 use App\Shared\Domain\Markdown\MarkdownHeading;
+use App\Shared\Infrastructure\Markdown\Extension\Chart\Renderer\ChartBlockRenderer;
 use App\Shared\Infrastructure\Markdown\Extension\CodeBlockHighlight\Renderer\CodeBlockRenderer;
 use App\Shared\Infrastructure\Markdown\Extension\CustomContainer\CustomContainerExtension;
 use App\Shared\Infrastructure\Markdown\Extension\GitHubEmojis\GitHubEmojisExtension;
@@ -29,6 +30,7 @@ use League\CommonMark\Parser\MarkdownParser;
 use League\CommonMark\Renderer\HtmlRenderer;
 use Psr\Link\LinkInterface;
 use Symfony\Component\WebLink\Link;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Image\Renderer\ImageRendererInterface;
 
 final readonly class LeagueCommonMarkMarkdownConverter implements MarkdownConverter
@@ -42,6 +44,7 @@ final readonly class LeagueCommonMarkMarkdownConverter implements MarkdownConver
     public function __construct(
         private \Twig\Environment $twig,
         ImageRendererInterface $imageRenderer,
+        ChartBuilderInterface $chartBuilder,
     ) {
         $this->objectKeyImageRenderer = new ObjectKeyImageRenderer($imageRenderer, $this->twig);
         $this->environment = new Environment([
@@ -61,6 +64,7 @@ final readonly class LeagueCommonMarkMarkdownConverter implements MarkdownConver
         $this->environment->addExtension(new GitHubEmojisExtension());
         $this->environment->addExtension(new AttributesExtension());
         $this->environment->addRenderer(FencedCode::class, new CodeBlockRenderer());
+        $this->environment->addRenderer(FencedCode::class, new ChartBlockRenderer($chartBuilder, $this->twig), 10);
         $this->environment->addRenderer(Image::class, $this->objectKeyImageRenderer, 10);
 
         $this->parser = new MarkdownParser($this->environment);

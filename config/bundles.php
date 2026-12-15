@@ -26,4 +26,5 @@ return [
     Symfony\UX\Css\UXCssBundle::class => ['all' => true],
     Symfony\UX\Image\UXImageBundle::class => ['all' => true],
     Sentry\SentryBundle\SentryBundle::class => ['prod' => true],
+    Symfony\UX\Chartjs\ChartjsBundle::class => ['all' => true],
 ];
