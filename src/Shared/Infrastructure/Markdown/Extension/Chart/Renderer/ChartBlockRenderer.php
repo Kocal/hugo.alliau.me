@@ -55,14 +55,10 @@ final readonly class ChartBlockRenderer implements NodeRendererInterface
         }
 
         $title = $this->title($options);
-        $options = $this->withDefaultLegend($options, $type, \count($data['datasets']));
 
         $chart = $this->chartBuilder->createChart($type);
         $chart->setData($data);
-        $chart->setOptions([
-            ...$options,
-            'maintainAspectRatio' => false,
-        ]);
+        $chart->setOptions($this->chartOptions($options, $type, \count($data['datasets'])));
 
         return $this->twig->render('markdown/_chart.html.twig', [
             'chart' => $chart,
@@ -110,21 +106,29 @@ final readonly class ChartBlockRenderer implements NodeRendererInterface
      *
      * @return array<mixed>
      */
-    private function withDefaultLegend(array $options, string $type, int $datasetCount): array
+    private function chartOptions(array $options, string $type, int $datasetCount): array
     {
-        $plugins = $options['plugins'] ?? [];
-        $legend = \is_array($plugins) ? $plugins['legend'] ?? [] : null;
-        if (! \is_array($plugins) || ! \is_array($legend) || \array_key_exists('display', $legend)) {
-            return $options;
+        $plugins = \is_array($options['plugins'] ?? null) ? $options['plugins'] : [];
+        $title = \is_array($plugins['title'] ?? null) ? $plugins['title'] : [];
+        $legend = $plugins['legend'] ?? [];
+
+        $plugins['title'] = [
+            ...$title,
+            'display' => false,
+        ];
+
+        if (\is_array($legend) && ! \array_key_exists('display', $legend)) {
+            $plugins['legend'] = [
+                ...$legend,
+                'display' => \in_array($type, self::PER_DATA_TYPES, true) || $datasetCount > 1,
+            ];
         }
 
-        $plugins['legend'] = [
-            ...$legend,
-            'display' => \in_array($type, self::PER_DATA_TYPES, true) || $datasetCount > 1,
+        return [
+            ...$options,
+            'plugins' => $plugins,
+            'maintainAspectRatio' => false,
         ];
-        $options['plugins'] = $plugins;
-
-        return $options;
     }
 
     /**

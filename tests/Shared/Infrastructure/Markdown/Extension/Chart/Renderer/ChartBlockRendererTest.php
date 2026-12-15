@@ -49,14 +49,15 @@ final class ChartBlockRendererTest extends KernelTestCase
         self::ensureKernelShutdown();
     }
 
-    public function testChartBlockRendersAnAccessibleUxChartjsCanvas(): void
+    public function testChartBlockRendersATitledCanvasDeferredUntilVisible(): void
     {
         $converter = $this->converter();
 
         $document = $converter(self::BAR_CHART);
 
         $crawler = new Crawler($document->renderedContent);
-        $canvas = $crawler->filter('[data-testid="markdown-chart"] canvas');
+        $this->assertSame('Requests per second (worker mode)', $crawler->filter('[data-testid="markdown-chart"] figcaption')->text());
+        $canvas = $crawler->filter('[data-testid="markdown-chart"] template[data-markdown-chart-target="chart"] canvas');
         $this->assertSame('symfony--ux-chartjs--chart', $canvas->attr('data-controller'));
         $this->assertSame('img', $canvas->attr('role'));
         $this->assertSame('Requests per second (worker mode)', $canvas->attr('aria-label'));
@@ -67,7 +68,7 @@ final class ChartBlockRendererTest extends KernelTestCase
             'indexAxis' => 'y',
             'plugins' => [
                 'title' => [
-                    'display' => true,
+                    'display' => false,
                     'text' => ['Requests per second', '(worker mode)'],
                 ],
                 'legend' => [
@@ -76,7 +77,7 @@ final class ChartBlockRendererTest extends KernelTestCase
             ],
             'maintainAspectRatio' => false,
         ], $view['options']);
-        $this->assertStringContainsString('aspect-ratio: 2', (string) $canvas->ancestors()->first()->attr('style'));
+        $this->assertStringContainsString('aspect-ratio: 2', (string) $crawler->filter('[data-testid="markdown-chart-frame"]')->attr('style'));
         $this->assertStringNotContainsString('<pre', $document->renderedContent);
     }
 
@@ -108,7 +109,7 @@ final class ChartBlockRendererTest extends KernelTestCase
             MARKDOWN);
 
         $crawler = new Crawler($document->renderedContent);
-        $this->assertStringContainsString('aspect-ratio: 2', (string) $crawler->filter('[data-testid="markdown-chart"] canvas')->ancestors()->first()->attr('style'));
+        $this->assertStringContainsString('aspect-ratio: 2', (string) $crawler->filter('[data-testid="markdown-chart-frame"]')->attr('style'));
         $this->assertSame(['Value'], $crawler->filter('[data-testid="markdown-chart-table"] thead th')->each(static fn (Crawler $cell): string => $cell->text()));
     }
 
@@ -123,7 +124,7 @@ final class ChartBlockRendererTest extends KernelTestCase
             MARKDOWN);
 
         $crawler = new Crawler($document->renderedContent);
-        $this->assertStringContainsString('aspect-ratio: 1.5', (string) $crawler->filter('[data-testid="markdown-chart"] canvas')->ancestors()->first()->attr('style'));
+        $this->assertStringContainsString('aspect-ratio: 1.5', (string) $crawler->filter('[data-testid="markdown-chart-frame"]')->attr('style'));
         $this->assertCount(0, $crawler->filter('[data-testid="markdown-chart-table"]'));
     }
 

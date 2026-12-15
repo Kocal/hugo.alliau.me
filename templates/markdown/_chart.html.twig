@@ -9,19 +9,29 @@
         color: 'fg.muted',
         fontFamily: 'sans',
     }) }}"
-    data-controller="chart-theme"
-    data-action="chartjs:init->chart-theme#chartInit"
+    data-controller="markdown-chart"
+    data-action="chartjs:init->markdown-chart#chartInit"
     data-testid="markdown-chart"
 >
+    <figcaption class="{{ css({
+        mb: '2',
+        textAlign: 'center',
+        fontSize: 'sm',
+        fontWeight: 'semibold',
+        color: 'fg',
+        lineHeight: 'snug',
+    }) }}">{{ title }}</figcaption>
     <div class="{{ css({
         position: 'relative',
         width: 'full',
         minHeight: '64',
-    }) }}" style="aspect-ratio: {{ aspect_ratio }}">
-        {{ render_chart(chart, {
-            role: 'img',
-            'aria-label': title,
-        }) }}
+    }) }}" style="aspect-ratio: {{ aspect_ratio }}" data-testid="markdown-chart-frame">
+        <template data-markdown-chart-target="chart">
+            {{ render_chart(chart, {
+                role: 'img',
+                'aria-label': title,
+            }) }}
+        </template>
     </div>
     {% if table %}
         <details class="{{ css({
