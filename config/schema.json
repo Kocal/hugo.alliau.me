@@ -11727,6 +11727,24 @@
                         },
                         "description": "Minimum widths, replacing Panda's default breakpoints."
                     },
+                    "utilities": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null",
+                            "properties": {
+                                "class_name": {
+                                    "$ref": "#/$defs/types/string_null",
+                                    "description": "The start of the class names, like \"stg\" for \"stg_auto\"."
+                                },
+                                "values": {
+                                    "$ref": "#/$defs/types/variable",
+                                    "description": "The values it accepts: a token category, like \"spacing\", a list of values, or a map of names to CSS values."
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "description": "Properties that css() does not know. One with the name of a default property is merged into it."
+                    },
                     "strict_tokens": {
                         "$ref": "#/$defs/types/boolean",
                         "default": true,

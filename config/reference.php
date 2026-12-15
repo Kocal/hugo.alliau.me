@@ -2019,6 +2019,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     semantic_tokens?: array<string, mixed>,
  *     conditions?: array<string, mixed>,
  *     breakpoints?: array<string, scalar|Param|null>,
+ *     utilities?: array<string, array{ // Default: []
+ *         class_name?: string|Param, // The start of the class names, like "stg" for "stg_auto".
+ *         values?: mixed, // The values it accepts: a token category, like "spacing", a list of values, or a map of names to CSS values.
+ *     }>,
  *     strict_tokens?: bool|Param, // Only accept tokens for properties bound to a token category; raw values must be written between brackets. // Default: true
  *     strict_property_values?: bool|Param, // Only accept the keywords of a property whose grammar is made of keywords. // Default: true
  *     preflight?: bool|array{ // Write a CSS reset in the "reset" layer. Use "scope" to limit it to a part of the page, and "level" to choose between the parent of the elements ("parent") or the elements themselves ("element").
