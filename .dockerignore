@@ -37,3 +37,4 @@ vendor/
 .env.test
 /bin/oxfmt
 /bin/oxlint
+/php.ini
