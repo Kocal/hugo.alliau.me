@@ -8,7 +8,7 @@ services:
       SERVER_NAME: localhost
       DATABASE_URL: postgresql://app:ci@database:5432/app?serverVersion=16&charset=utf8
       APP_DEFAULT_URI: https://localhost
-      HTTP_CACHE_ADAPTER: "no"
+      APP_HTTP_CACHE_ADAPTER: "no"
       TRUSTED_PROXIES: 127.0.0.1
       REDIS_URL: redis://redis:6379
 

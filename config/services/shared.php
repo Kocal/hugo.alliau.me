@@ -31,7 +31,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services->set(HttpCacheAdapter::class)
         ->factory(service(SymfonyHttpCacheAdapterFactory::class))
-        ->args([env('HTTP_CACHE_ADAPTER')]);
+        ->args([env('APP_HTTP_CACHE_ADAPTER')]);
 
     $services->set(SymfonyHttpCacheAdapterFactory::class)
         ->args([
