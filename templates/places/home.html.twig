@@ -62,6 +62,20 @@
             {% endfor %}
         </select>
     </div>
+    <button type="button" data-action="analytics-consent#open" class="{{ css({
+        position: 'absolute',
+        bottom: '4',
+        left: '4',
+        zIndex: 1000,
+        color: 'fg',
+        bgColor: 'bg.surface',
+        rounded: 'sm',
+        shadow: 'md',
+        p: '2',
+        fontSize: 'sm',
+        lineHeight: 'sm',
+        cursor: 'pointer',
+    }) }}">{{ 'analytics_consent.manage'|trans }}</button>
     {{ ux_map(map, {
         'data-places-target': 'map',
         class: css({
