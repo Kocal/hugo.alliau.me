@@ -82,9 +82,25 @@
         flexDirection: 'column',
     }) }}">
         {% block body %}
+            <a href="#main-content" class="{{ css({
+                display: {_print: 'none'},
+                position: 'fixed',
+                top: '2',
+                left: '2',
+                zIndex: 50,
+                px: '4',
+                py: '2',
+                rounded: 'md',
+                shadow: 'md',
+                fontWeight: 'medium',
+                color: 'fg',
+                bgColor: 'bg.surface',
+                transform: {base: '[translateY(-200%)]', _focus: 'none'},
+            }) }}">{{ 'nav.skip_to_content'|trans }}</a>
+
             <twig:AppHeader/>
 
-            <div class="{{ css({
+            <div id="main-content" class="{{ css({
                 display: 'flex',
                 flex: '1',
             }) }}">

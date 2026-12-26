@@ -28,7 +28,7 @@ final readonly class CodeBlockRenderer implements NodeRendererInterface
         ['has_diff' => $hasDiff, 'code' => $codeClean] = $this->cleanCodeFromDiff($codeOriginal);
 
         $output = sprintf(
-            '<pre class="%s" data-controller="code-highlight" data-code-highlight-code-value="%s" data-code-highlight-lang-value="%s"><code>%s</code></pre>',
+            '<pre class="%s" tabindex="0" data-controller="code-highlight" data-code-highlight-code-value="%s" data-code-highlight-lang-value="%s"><code>%s</code></pre>',
             implode(' ', ['shiki', $hasDiff ? 'has-diff' : '']),
             htmlspecialchars($codeOriginal),
             $language,
@@ -36,7 +36,7 @@ final readonly class CodeBlockRenderer implements NodeRendererInterface
         );
 
         return sprintf(
-            '<div class="Terminal" tabindex="0">%s<div class="Terminal__Body">%s</div></div>',
+            '<div class="Terminal">%s<div class="Terminal__Body">%s</div></div>',
             in_array($filename, [null, '', '0'], true)
                 ? ''
                 : sprintf('<div class="Terminal__Header"><span title="%s">%s</span></div>', $filename, $filename),

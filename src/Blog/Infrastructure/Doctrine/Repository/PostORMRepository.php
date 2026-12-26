@@ -65,8 +65,11 @@ final class PostORMRepository extends ServiceEntityRepository implements PostRep
             ->createNativeQuery(<<<SQL
             SELECT DISTINCT JSONB_ARRAY_ELEMENTS_TEXT(tags) AS tag
             FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()}
+            WHERE status = :status AND published_at <= :now
 SQL
-                , $rsm);
+                , $rsm)
+            ->setParameter('status', PostStatus::PUBLISHED)
+            ->setParameter('now', now(), Types::DATETIME_IMMUTABLE);
 
         return $nativeQuery->getSingleColumnResult();
     }
@@ -87,11 +90,14 @@ SQL
             FROM (
                 SELECT JSONB_ARRAY_ELEMENTS_TEXT(tags) AS tag
                 FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()}
+                WHERE status = :status AND published_at <= :now
             )
             GROUP BY tag
             ORDER BY occurrences DESC
 SQL
-                , $rsm);
+                , $rsm)
+            ->setParameter('status', PostStatus::PUBLISHED)
+            ->setParameter('now', now(), Types::DATETIME_IMMUTABLE);
 
         return $nativeQuery->execute();
     }

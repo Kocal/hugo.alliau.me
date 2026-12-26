@@ -36,4 +36,15 @@ final class ChromeTranslationTest extends WebTestCase
         $this->assertSelectorTextContains('h1', 'À propos de moi');
         $this->assertSelectorTextContains('header', 'Lieux');
     }
+
+    public function testSkipLinkIsTheFirstLinkAndTargetsTheContent(): void
+    {
+        $client = self::createClient();
+
+        $crawler = $client->request(Request::METHOD_GET, '/fr');
+
+        $skipLink = $crawler->filter('body a')->first();
+        $this->assertSame('Aller au contenu', trim($skipLink->text()));
+        $this->assertCount(1, $crawler->filter($skipLink->attr('href') . ' main'));
+    }
 }
