@@ -3,7 +3,7 @@
 {% block title %}CV | Hugo Alliaume{% endblock %}
 
 {% block seo %}
-    <meta name="description" content="{{ 'cv.meta_description'|trans }}">
+    <twig:Seo title="Curriculum Vitae" description="{{ 'cv.meta_description'|trans }}" />
 {% endblock %}
 
 {% set card_class = css({

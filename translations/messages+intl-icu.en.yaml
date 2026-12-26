@@ -211,6 +211,8 @@ blog:
             back_to_top: Return to top
     tags:
         title: Tags
+        meta_description: "Every topic covered on the blog of Hugo Alliaume: PHP, Symfony, JavaScript, web performance and more."
+        meta_description_tag: 'Posts about "{tag}" on the blog of Hugo Alliaume, full-stack web developer.'
         posts_tagged: 'Posts tagged with "{tag}"'
         view_all: 'View all posts tagged with "{tag}"'
 error:

@@ -2,21 +2,14 @@
 
 {% block title %}{{ post.title }}{% endblock %}
 
-{% set post_url = url(app.current_route, app.current_route_parameters) %}
-
 {% block seo %}
-    <meta name="description" content="{{ post.description }}">
-    <meta property="og:url" content="{{ post_url }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ post.title }}">
-    <meta property="og:description" content="{{ post.description }}">
-    <meta property="og:image" content="{{ OG_IMAGE_URL }}?url={{ post_url|url_encode }}&v={{ post.openGraphVersion }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:domain" content="{{ app.request.host }}">
-    <meta property="twitter:url" content="{{ post_url }}">
-    <meta name="twitter:title" content="{{ post.title }}">
-    <meta name="twitter:description" content="{{ post.description }}">
-    <meta property="twitter:image" content="{{ OG_IMAGE_URL }}?url={{ post_url|url_encode }}&v={{ post.openGraphVersion }}">
+    <twig:Seo
+        title="{{ post.title }}"
+        description="{{ post.description }}"
+        type="article"
+        published_at="{{ post.publishedAt }}"
+        modified_at="{{ post.lastModifiedAt }}"
+    />
 {% endblock %}
 
 {% block json_ld %}
@@ -27,6 +20,8 @@
         headline: post.title,
         abstract: post.description,
         datePublished: post.publishedAt|date('c'),
+        dateModified: post.lastModifiedAt|date('c'),
+        inLanguage: post.locale.value,
         author: {
             '@id': absolute_url('/#me'),
         },
@@ -42,7 +37,7 @@
         } : {}),
         image: {
             '@type': 'ImageObject',
-            url: OG_IMAGE_URL ~ '?url=' ~ post_url|url_encode ~ '&v=' ~ post.openGraphVersion,
+            url: open_graph_image_url(absolute_url(app.request.pathInfo), post.title, post.description),
             width: 1200,
             height: 630,
         },

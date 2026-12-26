@@ -2,6 +2,10 @@
 
 {% block title %}{{ 'blog.tags.title'|trans }} | Hugo Alliaume{% endblock %}
 
+{% block seo %}
+    <twig:Seo title="{{ 'blog.tags.title'|trans }}" description="{{ 'blog.tags.meta_description'|trans }}" />
+{% endblock %}
+
 {% block main %}
     <main class="{{ css({
         w: 'full',

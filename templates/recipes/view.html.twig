@@ -2,8 +2,43 @@
 
 {% block title %}{{ recipe.name }} | Hugo Alliaume{% endblock %}
 
+{% set recipe_description = recipe.description ?: 'recipes.meta_description_detail'|trans({name: recipe.name, type: recipe.type.toTranslatable|trans, servings: recipe.servings}) %}
+
 {% block seo %}
-    <meta name="description" content="{{ recipe.description ?: 'recipes.meta_description_detail'|trans({name: recipe.name, type: recipe.type.toTranslatable|trans, servings: recipe.servings}) }}">
+    <twig:Seo
+        title="{{ recipe.name }}"
+        description="{{ recipe_description }}"
+        type="article"
+        published_at="{{ recipe.createdAt }}"
+        modified_at="{{ recipe.updatedAt }}"
+    />
+{% endblock %}
+
+{% block json_ld %}
+    {{ parent() }}
+    {{ json_ld({
+        '@context': 'https://schema.org',
+        '@type': 'Recipe',
+        name: recipe.name,
+        description: recipe_description,
+        image: open_graph_image_url(absolute_url(app.request.pathInfo), recipe.name, recipe_description),
+        author: {
+            '@id': absolute_url('/#me'),
+        },
+        datePublished: recipe.createdAt|date('c'),
+        dateModified: recipe.updatedAt|date('c'),
+        inLanguage: recipe.locale.value,
+        recipeCategory: recipe.type.toTranslatable|trans,
+        recipeYield: recipe.servings ~ '',
+        recipeIngredient: recipe.content.ingredients|map(ingredient => ingredient_text(ingredient)),
+        recipeInstructions: recipe.content.stepsInExecutionOrder|map(step => {
+            '@type': 'HowToStep',
+            text: step.text,
+        }),
+        ...(recipe.sourceUrl ? {
+            isBasedOn: recipe.sourceUrl,
+        } : {}),
+    }) }}
 {% endblock %}
 
 {% set link_class = css({

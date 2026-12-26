@@ -22,6 +22,6 @@ final class JsonLdExtension extends AbstractExtension
      */
     public function jsonLd(array $data): string
     {
-        return sprintf('<script type="application/ld+json">%s</script>', json_encode($data, flags: JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        return sprintf('<script type="application/ld+json">%s</script>', json_encode($data, flags: JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     }
 }
