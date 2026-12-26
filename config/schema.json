@@ -6484,15 +6484,15 @@
                         "description": "crossorigin attribute added alongside SRI integrity: false, \"anonymous\", or \"use-credentials\"."
                     },
                     "script_attributes": {
-                        "$ref": "#/$defs/types/array_null",
-                        "items": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
                             "$ref": "#/$defs/types/variable"
                         },
                         "description": "Default attributes added to every <script> tag."
                     },
                     "link_attributes": {
-                        "$ref": "#/$defs/types/array_null",
-                        "items": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
                             "$ref": "#/$defs/types/variable"
                         },
                         "description": "Default attributes added to every <link> tag."

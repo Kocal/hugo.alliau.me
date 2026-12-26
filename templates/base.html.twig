@@ -10,6 +10,10 @@
 
         {% block stylesheets %}
             {{ reprise_entry_link_tags('app') }}
+            {# The Vite dev server does not write fonts to manifest.json. #}
+            {% if app.environment != 'dev' %}
+                {% do preload(asset('build/assets/fonts/InterVariable.subset.woff2'), {as: 'font', type: 'font/woff2', crossorigin: 'anonymous'}) %}
+            {% endif %}
             <style>
                 /* Generated through fontpie, e.g.: "pnpx fontpie assets/vendor/inter-ui/variable/InterVariable.woff2" */
                 @font-face { font-family: 'Inter Variable Fallback'; font-style: normal; font-weight: 400; src: local('Arial'); ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0.00%; size-adjust: 107.89%; }
