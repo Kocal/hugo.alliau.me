@@ -188,6 +188,16 @@ final class LeagueCommonMarkMarkdownConverterTest extends TestCase
         $this->assertSame([], $document->headings);
     }
 
+    public function testCodeBlockIsASingleTabStopOnTheScrollableElement(): void
+    {
+        $converter = $this->converter();
+
+        $document = $converter("```php [index.php]\necho 1;\n```");
+
+        $this->assertSame(1, substr_count($document->renderedContent, 'tabindex="0"'));
+        $this->assertMatchesRegularExpression('{<pre [^>]*tabindex="0"}', $document->renderedContent);
+    }
+
     private function converter(): LeagueCommonMarkMarkdownConverter
     {
         $provider = new QueryStringProvider();

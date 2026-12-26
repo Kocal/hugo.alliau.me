@@ -194,6 +194,7 @@ nav:
     cv: CV
     places: Places
     language: Language
+    skip_to_content: Skip to content
     recipes: Recipes
 footer:
     role:
