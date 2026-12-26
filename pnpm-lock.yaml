@@ -118,8 +118,8 @@ importers:
         version: 3.5.42
     devDependencies:
       '@symfony/reprise':
-        specifier: ^1.1.0
-        version: 1.1.0(@hotwired/stimulus@3.2.2)(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))
+        specifier: ^1.6.0
+        version: 1.6.0(@hotwired/stimulus@3.2.2)(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))
       '@vitejs/plugin-vue':
         specifier: 6.0.8
         version: 6.0.8(vite@8.4.6(jiti@2.7.0))(vue@3.5.42)
@@ -638,6 +638,9 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
   '@shikijs/core@4.4.3':
     resolution: {integrity: sha512-QCR4q2ZO/ILJEuwiBMel4wdcTDb1JGwfjKTxPDF6x8ixOaluPrVqIn06C99AcRPhmYlBR56d/Fb+GN58GzExpg==}
     engines: {node: '>=20'}
@@ -673,8 +676,8 @@ packages:
   '@shikijs/vscode-textmate@10.0.2':
     resolution: {integrity: sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==}
 
-  '@symfony/reprise@1.1.0':
-    resolution: {integrity: sha512-MVv59mIvZyBNst/44Y9NQ6Pw29V6sDS9v4Qi8vLrOA1/zPj2Ten9tnIVtEnCLLGZtS2nXaVsOvkDB0YEVXSVxQ==}
+  '@symfony/reprise@1.6.0':
+    resolution: {integrity: sha512-UWlQuCVIC1FNuFcPLpoqRrVkLf9lC4mBMyG5R5Vml9+bFyZ7M1bEM+sMMZWxRgur5gd+nVW0bZxeba2FlnqepA==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0}
     peerDependencies:
       '@hotwired/stimulus': '>=3'
@@ -1142,11 +1145,12 @@ packages:
   unist-util-visit@5.1.0:
     resolution: {integrity: sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg==}
 
-  unplugin@3.3.0:
-    resolution: {integrity: sha512-qa66K+crbfyE6JK10GjvbJeRrOsuC/JpbnHctfyp/i4oBTxWOzJfRZyDiOk1PtErMFRu8JhsU/wPvOdBNWe5Rg==}
+  unplugin@3.8.0:
+    resolution: {integrity: sha512-41GuRch/ihay31XndI1aSC1hvZm8a2JcqlWrC+YJjwIDSbnjALsSlii0uKJ9p0SIUjrlz1yZkZMaZ3dyiId3tg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@farmfe/core': '*'
+      '@rsbuild/core': '*'
       '@rspack/core': '*'
       bun-types-no-globals: '*'
       esbuild: '*'
@@ -1157,6 +1161,8 @@ packages:
       webpack: '*'
     peerDependenciesMeta:
       '@farmfe/core':
+        optional: true
+      '@rsbuild/core':
         optional: true
       '@rspack/core':
         optional: true
@@ -1709,6 +1715,8 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
+  '@rolldown/pluginutils@1.1.2': {}
+
   '@shikijs/core@4.4.3':
     dependencies:
       '@shikijs/primitive': 4.4.3
@@ -1754,9 +1762,9 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.0.2': {}
 
-  '@symfony/reprise@1.1.0(@hotwired/stimulus@3.2.2)(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))':
+  '@symfony/reprise@1.6.0(@hotwired/stimulus@3.2.2)(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))':
     dependencies:
-      unplugin: 3.3.0(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))
+      unplugin: 3.8.0(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0))
     optionalDependencies:
       '@hotwired/stimulus': 3.2.2
       vite: 8.4.6(jiti@2.7.0)
@@ -2162,7 +2170,7 @@ snapshots:
   rolldown@1.6.0:
     dependencies:
       '@oxc-project/types': 0.164.0
-      '@rolldown/pluginutils': 1.0.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.6.0
       '@rolldown/binding-android-arm64': 1.6.0
@@ -2252,9 +2260,10 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
 
-  unplugin@3.3.0(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0)):
+  unplugin@3.8.0(rolldown@1.6.0)(vite@8.4.6(jiti@2.7.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
+      '@rolldown/pluginutils': 1.1.2
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
     optionalDependencies:

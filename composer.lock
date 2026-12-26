@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ac03279837f1a404765d6f2ce3386b4e",
+    "content-hash": "d8d303b01c9a07f287841d6c67950825",
     "packages": [
         {
             "name": "async-aws/core",
@@ -7576,16 +7576,16 @@
         },
         {
             "name": "symfony/reprise",
-            "version": "v1.5.0",
+            "version": "v1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/reprise.git",
-                "reference": "d7b0f0b0eda109b2986859240c4e1489ba9cc997"
+                "reference": "f405bcb8f45abf453cdc21d07cdbe1eb9d8aebce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/reprise/zipball/d7b0f0b0eda109b2986859240c4e1489ba9cc997",
-                "reference": "d7b0f0b0eda109b2986859240c4e1489ba9cc997",
+                "url": "https://api.github.com/repos/symfony/reprise/zipball/f405bcb8f45abf453cdc21d07cdbe1eb9d8aebce",
+                "reference": "f405bcb8f45abf453cdc21d07cdbe1eb9d8aebce",
                 "shasum": ""
             },
             "require": {
@@ -7640,7 +7640,7 @@
             ],
             "support": {
                 "issues": "https://github.com/symfony/reprise/issues",
-                "source": "https://github.com/symfony/reprise/tree/v1.5.0"
+                "source": "https://github.com/symfony/reprise/tree/v1.6.0"
             },
             "funding": [
                 {
@@ -7660,7 +7660,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T15:31:04+00:00"
+            "time": "2026-12-21T22:17:47+00:00"
         },
         {
             "name": "symfony/routing",

@@ -2010,8 +2010,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     preload?: bool|Param, // Register rendered assets as WebLink Link: headers (HTTP/2 preload). No-op when symfony/web-link is absent. // Default: true
  *     asset_package?: scalar|Param|null, // Name of a framework.assets package used to resolve entry URLs (must have no version strategy). Null uses the default package. // Default: null
  *     crossorigin?: false|"anonymous"|"use-credentials"|Param, // crossorigin attribute added alongside SRI integrity: false, "anonymous", or "use-credentials". // Default: false
- *     script_attributes?: list<mixed>,
- *     link_attributes?: list<mixed>,
+ *     script_attributes?: array<string, mixed>,
+ *     link_attributes?: array<string, mixed>,
  * }
  * @psalm-type UxCssConfig = array{
  *     default_tokens?: null|"panda"|Param, // "panda" adds the default tokens of Panda CSS under the tokens of the project. // Default: null
