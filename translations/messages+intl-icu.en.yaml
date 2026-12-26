@@ -213,6 +213,12 @@ blog:
         title: Tags
         posts_tagged: 'Posts tagged with "{tag}"'
         view_all: 'View all posts tagged with "{tag}"'
+analytics_consent:
+    title: Audience measurement
+    description: "This site uses Google Analytics to find out which articles are read. Its cookies are only set if you accept. Your choice is kept for six months, and you can change it at the bottom of the page."
+    refuse: Refuse
+    accept: Accept
+    manage: Manage cookies
 error:
     not_found:
         title: Page not found

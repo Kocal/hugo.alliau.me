@@ -213,6 +213,12 @@ blog:
         title: Tags
         posts_tagged: "Articles avec le tag « {tag} »"
         view_all: "Voir les articles avec le tag « {tag} »"
+analytics_consent:
+    title: Mesure d'audience
+    description: "Ce site utilise Google Analytics pour savoir quels articles sont lus. Ses cookies ne sont déposés que si vous acceptez. Votre choix est conservé six mois et peut être modifié en bas de page."
+    refuse: Refuser
+    accept: Accepter
+    manage: Gérer les cookies
 error:
     not_found:
         title: Page introuvable

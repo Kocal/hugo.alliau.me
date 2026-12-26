@@ -1,0 +1,56 @@
+{% set button_class = css({
+    flex: '1',
+    cursor: 'pointer',
+    rounded: 'md',
+    borderWidth: 1,
+    borderColor: 'border.strong',
+    px: '4',
+    py: '2.5',
+    fontSize: 'sm',
+    lineHeight: 'sm',
+    fontWeight: 'semibold',
+    transition: 'colors',
+    bgColor: {_hover: 'bg.hover'},
+}) %}
+
+<section hidden
+         tabindex="-1"
+         aria-labelledby="analytics-consent-title"
+         data-analytics-consent-target="banner"
+         {{ attributes.defaults({
+             class: css({
+                 display: {_print: 'none'},
+                 position: 'fixed',
+                 bottom: '2',
+                 insetInline: '2',
+                 zIndex: 1100,
+                 maxW: 'md',
+                 ms: 'auto',
+                 p: '4',
+                 color: 'fg',
+                 bgColor: 'bg.surface',
+                 borderWidth: 1,
+                 borderColor: 'border',
+                 rounded: 'lg',
+                 shadow: 'lg',
+             }),
+         }) }}>
+    <h2 id="analytics-consent-title" class="{{ css({
+        fontWeight: 'bold',
+        mb: '1',
+    }) }}">{{ 'analytics_consent.title'|trans }}</h2>
+
+    <p class="{{ css({
+        fontSize: 'sm',
+        lineHeight: 'sm',
+    }) }}">{{ 'analytics_consent.description'|trans }}</p>
+
+    <div class="{{ css({
+        display: 'flex',
+        gap: '2',
+        mt: '3',
+    }) }}">
+        <button type="button" data-action="analytics-consent#refuse" class="{{ button_class }}">{{ 'analytics_consent.refuse'|trans }}</button>
+        <button type="button" data-action="analytics-consent#accept" class="{{ button_class }}">{{ 'analytics_consent.accept'|trans }}</button>
+    </div>
+</section>

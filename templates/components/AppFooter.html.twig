@@ -152,6 +152,10 @@
             &bullet; {{ 'footer.revision'|trans }} <a href="https://github.com/Kocal/hugo.alliau.me/commit/{{ SOURCE_COMMIT }}" class="{{ css({
                 fontFamily: 'mono',
             }) }}">{{ SOURCE_COMMIT|slice(0, 8) }}</a>
+            &bullet; <button type="button" data-action="analytics-consent#open" class="{{ css({
+                cursor: 'pointer',
+                textDecorationLine: 'underline',
+            }) }}">{{ 'analytics_consent.manage'|trans }}</button>
         </div>
     </div>
 </footer>
