@@ -19,9 +19,6 @@
 
         {% block javascripts %}
             {{ reprise_entry_script_tags('app') }}
-            <script async src="{{ dns_prefetch('https://www.googletagmanager.com') }}/gtag/js?id=G-Z8KN175TJZ"></script>
-            <script>window.dataLayer=window.dataLayer||[],window.gtag=function(){dataLayer.push(arguments)},gtag("js",new Date),gtag("config","G-Z8KN175TJZ");</script>
-
         {% endblock %}
 
         <meta name="color-scheme" content="light dark">
@@ -82,7 +79,7 @@
         minH: 'dvh',
         display: 'flex',
         flexDirection: 'column',
-    }) }}">
+    }) }}" data-controller="analytics-consent" data-analytics-consent-measurement-id-value="G-Z8KN175TJZ">
         {% block body %}
             <a href="#main-content" class="{{ css({
                 display: {_print: 'none'},
@@ -99,6 +96,8 @@
                 bgColor: 'bg.surface',
                 transform: {base: '[translateY(-200%)]', _focus: 'none'},
             }) }}">{{ 'nav.skip_to_content'|trans }}</a>
+
+            <twig:AnalyticsConsent />
 
             <twig:AppHeader/>
 

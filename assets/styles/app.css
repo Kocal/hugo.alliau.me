@@ -22,6 +22,12 @@
     }
 }
 
+@media screen {
+    :root:has([data-analytics-consent-target="banner"]:not([hidden])) {
+        scroll-padding-bottom: 14rem;
+    }
+}
+
 @layer base {
     /* Opt into both schemes so native light-dark() resolves against the user's
        preference — and so LightningCSS emits the --lightningcss-light/-dark
