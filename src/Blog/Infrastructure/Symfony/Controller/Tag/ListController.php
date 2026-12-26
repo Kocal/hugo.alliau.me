@@ -26,11 +26,14 @@ final class ListController extends AbstractController
         Request $request,
         PostRepository $postRepository
     ): Response {
+        $tags = $postRepository->findTagsAndOccurrences();
+
         $response = $this->createCacheableResponse(
-            etag: ['tags:list'],
+            etag: ['tags:list', json_encode($tags, JSON_THROW_ON_ERROR)],
             lastModified: $postRepository->getOneLatestPublished()
                 ->getPublishedAt(),
             sharedMaxAge: 60 * 60 * 24 * 30,
+            freshUntil: $postRepository->findNextScheduledPublicationDate(),
         );
 
         if ($response->isNotModified($request)) {
@@ -38,7 +41,7 @@ final class ListController extends AbstractController
         }
 
         return $this->render('blog/tags/list/index.html.twig', [
-            'tags' => $postRepository->findTagsAndOccurrences(),
+            'tags' => $tags,
         ], $response);
     }
 }

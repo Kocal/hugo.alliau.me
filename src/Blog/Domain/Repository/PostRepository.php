@@ -10,6 +10,8 @@ interface PostRepository
 {
     public function getOneLatestPublished(): Post;
 
+    public function findNextScheduledPublicationDate(): ?\DateTimeImmutable;
+
     /**
      * @param list<string> $tags
      * @return list<Post>

@@ -34,10 +34,11 @@ final class ViewController extends AbstractController
         }
 
         $response = $this->createCacheableResponse(
-            etag: ['tags:view:' . $tag],
+            etag: ['tags:view:' . $tag, ...$posts],
             lastModified: current($posts)
                 ->getPublishedAt(),
             sharedMaxAge: 60 * 60 * 24 * 30,
+            freshUntil: $postRepository->findNextScheduledPublicationDate(),
         );
 
         if ($response->isNotModified($request)) {

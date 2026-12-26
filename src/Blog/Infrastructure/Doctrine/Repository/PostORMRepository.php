@@ -33,6 +33,22 @@ final class PostORMRepository extends ServiceEntityRepository implements PostRep
             ->getSingleResult();
     }
 
+    #[\Override]
+    public function findNextScheduledPublicationDate(): ?\DateTimeImmutable
+    {
+        $post = $this->createQueryBuilder('post')
+            ->where('post.status = :status')
+            ->andWhere('post.publishedAt > :now')
+            ->orderBy('post.publishedAt', 'ASC')
+            ->setParameter('status', PostStatus::PUBLISHED)
+            ->setParameter('now', now(), Types::DATETIME_IMMUTABLE)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return $post instanceof Post ? $post->getPublishedAt() : null;
+    }
+
     /**
      * @param list<string> $tags
      * @return list<Post>

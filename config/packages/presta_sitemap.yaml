@@ -1,0 +1,4 @@
+presta_sitemap:
+    defaults:
+        # The sitemap is generated on request: the default ("now") would mark every page as just modified
+        lastmod: ~
