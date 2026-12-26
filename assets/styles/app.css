@@ -61,19 +61,19 @@
 
     @font-face {
         font-family: Inter var;
-        font-weight: 100 900;
+        font-weight: 400 800;
         font-display: swap;
         font-style: normal;
         font-named-instance: "Regular";
-        src: url("inter-ui/variable/InterVariable.woff2") format("woff2");
+        src: url("../fonts/InterVariable.subset.woff2") format("woff2");
     }
     @font-face {
         font-family: Inter var;
-        font-weight: 100 900;
+        font-weight: 400 800;
         font-display: swap;
         font-style: italic;
         font-named-instance: "Regular";
-        src: url("inter-ui/variable/InterVariable-Italic.woff2") format("woff2");
+        src: url("../fonts/InterVariable-Italic.subset.woff2") format("woff2");
     }
 }
 
