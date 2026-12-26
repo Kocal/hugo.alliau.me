@@ -4,7 +4,7 @@
 {% block title %}{{ 'places.title'|trans }} | Hugo Alliaume{% endblock %}
 
 {% block seo %}
-    <meta name="description" content="{{ 'places.meta_description'|trans }}">
+    <twig:Seo title="{{ 'places.title'|trans }}" description="{{ 'places.meta_description'|trans }}" />
 {% endblock %}
 
 {% block stylesheets %}

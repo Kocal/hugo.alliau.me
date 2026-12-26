@@ -3,7 +3,7 @@
 {% block title %}Blog | Hugo Alliaume{% endblock %}
 
 {% block seo %}
-    <meta name="description" content="{{ 'blog.meta_description'|trans }}">
+    <twig:Seo title="Blog" description="{{ 'blog.meta_description'|trans }}" />
 {% endblock %}
 
 {% block main %}

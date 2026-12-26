@@ -6,11 +6,10 @@ namespace App\Recipes\Infrastructure\Twig\Components;
 
 use App\Recipes\Application\Grid\Grid as GridModel;
 use App\Recipes\Application\Grid\GridBuilder;
-use App\Recipes\Application\QuantityFormatter;
 use App\Recipes\Domain\Data\Ingredient;
 use App\Recipes\Domain\Data\Recipe;
 use App\Recipes\Domain\Data\Step;
-use Symfony\Component\Translation\LocaleSwitcher;
+use App\Recipes\Infrastructure\Intl\LocalizedQuantityFormatter;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
@@ -21,8 +20,6 @@ final class Grid
 
     private ?GridModel $grid = null;
 
-    private ?string $decimalSeparator = null;
-
     /**
      * @var array<string, int>|null
      */
@@ -30,8 +27,7 @@ final class Grid
 
     public function __construct(
         private readonly GridBuilder $gridBuilder,
-        private readonly QuantityFormatter $quantityFormatter,
-        private readonly LocaleSwitcher $localeSwitcher,
+        private readonly LocalizedQuantityFormatter $quantityFormatter,
     ) {
     }
 
@@ -42,23 +38,7 @@ final class Grid
 
     public function formatQuantity(?float $value): ?string
     {
-        return $value === null ? null : $this->quantityFormatter->format($value, $this->getDecimalSeparator());
-    }
-
-    /**
-     * Le même caractère que celui que le navigateur choisira via Intl.NumberFormat pour la
-     * même locale, les deux s'appuyant sur les données CLDR.
-     */
-    private function getDecimalSeparator(): string
-    {
-        if ($this->decimalSeparator === null) {
-            $symbol = new \NumberFormatter($this->localeSwitcher->getLocale(), \NumberFormatter::DECIMAL)
-                ->getSymbol(\NumberFormatter::DECIMAL_SEPARATOR_SYMBOL);
-
-            $this->decimalSeparator = $symbol !== false ? $symbol : ',';
-        }
-
-        return $this->decimalSeparator;
+        return $value === null ? null : $this->quantityFormatter->format($value);
     }
 
     /**

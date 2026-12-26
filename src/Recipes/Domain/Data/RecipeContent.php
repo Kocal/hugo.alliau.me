@@ -36,6 +36,23 @@ final readonly class RecipeContent
     }
 
     /**
+     * @return list<Ingredient>
+     */
+    public function ingredients(): array
+    {
+        $ingredients = array_values(array_filter(
+            $this->roots,
+            static fn (Step|Ingredient $root): bool => $root instanceof Ingredient,
+        ));
+
+        foreach ($this->stepsInExecutionOrder() as $step) {
+            $ingredients = [...$ingredients, ...$step->ingredients()];
+        }
+
+        return $ingredients;
+    }
+
+    /**
      * @param list<Step> $steps
      */
     private function collectSteps(Step|Ingredient $node, array &$steps): void

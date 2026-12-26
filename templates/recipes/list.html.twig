@@ -3,7 +3,7 @@
 {% block title %}{{ 'recipes.title'|trans }} | Hugo Alliaume{% endblock %}
 
 {% block seo %}
-    <meta name="description" content="{{ 'recipes.meta_description'|trans }}">
+    <twig:Seo title="{{ 'recipes.title'|trans }}" description="{{ 'recipes.meta_description'|trans }}" />
 {% endblock %}
 
 {% block main %}

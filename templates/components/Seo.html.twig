@@ -1,0 +1,20 @@
+{% props title, description, type = 'website', published_at = null, modified_at = null %}
+{% set page_url = absolute_url(app.request.pathInfo) %}
+
+<meta name="description" content="{{ description }}">
+<meta property="og:site_name" content="Hugo Alliaume">
+<meta property="og:locale" content="{{ app.request.locale == 'fr' ? 'fr_FR' : 'en_US' }}">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:type" content="{{ type }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ open_graph_image_url(page_url, title, description) }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% if published_at %}
+    <meta property="article:published_time" content="{{ published_at|date('c') }}">
+{% endif %}
+{% if modified_at %}
+    <meta property="article:modified_time" content="{{ modified_at|date('c') }}">
+{% endif %}
+<meta name="twitter:card" content="summary_large_image">

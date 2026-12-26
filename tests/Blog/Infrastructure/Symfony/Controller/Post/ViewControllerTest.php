@@ -96,18 +96,19 @@ final class ViewControllerTest extends WebTestCase
     {
         $client = self::createClient();
 
-        $post = PostFactory::createOne([
+        PostFactory::createOne([
             'slug' => 'og-post',
+            'title' => 'MinIO is gone',
+            'description' => 'How I replaced it with RustFS.',
             'status' => PostStatus::PUBLISHED,
             'publishedAt' => new \DateTimeImmutable('-1 day'),
         ]);
-        $expected = 'https://image.kocal.fr/og?url=http%3A%2F%2Flocalhost%2Fblog%2Fposts%2Fog-post&v=' . $post->getOpenGraphVersion();
+        $expected = 'https://image.kocal.fr/og?url=http%3A%2F%2Flocalhost%2Fblog%2Fposts%2Fog-post&v=' . substr(hash('xxh128', "MinIO is gone\0How I replaced it with RustFS."), 0, 8);
 
         $client->request(Request::METHOD_GET, '/blog/posts/og-post');
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists(sprintf('meta[property="og:image"][content="%s"]', $expected));
-        $this->assertSelectorExists(sprintf('meta[property="twitter:image"][content="%s"]', $expected));
         $this->assertStringContainsString(sprintf('"url":"%s"', $expected), (string) $client->getResponse()->getContent());
     }
 

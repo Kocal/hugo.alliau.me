@@ -38,7 +38,7 @@ final readonly class SitemapListener
                         '_locale' => $post->getLocale()
                             ->value,
                     ], UrlGeneratorInterface::ABSOLUTE_URL),
-                    $post->getPublishedAt(),
+                    $post->getLastModifiedAt(),
                 ),
                 'blog',
             );
