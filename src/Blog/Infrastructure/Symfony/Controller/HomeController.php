@@ -28,12 +28,13 @@ final class HomeController extends AbstractController
         Request $request,
         PostRepository $postRepository,
     ): Response {
-        $latestPost = $postRepository->getOneLatestPublished();
+        $posts = $postRepository->findLatestPublished();
 
         $response = $this->createCacheableResponse(
-            etag: [$latestPost],
-            lastModified: $latestPost->getPublishedAt(),
+            etag: $posts,
+            lastModified: ($posts[0] ?? null)?->getPublishedAt(),
             sharedMaxAge: 60 * 60 * 24 * 14,
+            freshUntil: $postRepository->findNextScheduledPublicationDate(),
         );
 
         if ($response->isNotModified($request)) {
@@ -41,7 +42,7 @@ final class HomeController extends AbstractController
         }
 
         return $this->render(sprintf('blog/home.%s.twig', $_format), [
-            'posts' => $postRepository->findLatestPublished(),
+            'posts' => $posts,
         ], $response);
     }
 }
