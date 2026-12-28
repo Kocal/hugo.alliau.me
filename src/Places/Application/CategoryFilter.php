@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Places\Application;
 
-final readonly class Country
+use App\Places\Domain\Data\PlaceCategory;
+
+final readonly class CategoryFilter
 {
-    /**
-     * @param list<array{0: float, 1: float}> $coordinates
-     */
     public function __construct(
+        public PlaceCategory $category,
         public int $placesCount,
-        public array $coordinates,
     ) {
     }
 }

@@ -85,6 +85,11 @@ class Place implements CacheableEntity
         return $this;
     }
 
+    public function getCategory(): PlaceCategory
+    {
+        return PlaceCategory::fromTypes($this->types);
+    }
+
     public function getGoogleMapsUrl(): ?string
     {
         return $this->googleMapsUrl;

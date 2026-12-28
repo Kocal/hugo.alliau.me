@@ -18,7 +18,6 @@
     position: 'relative',
 }) }}"
       data-controller="places"
-      data-places-countries-value="{{ countries|json_encode|e('html_attr') }}"
       data-places-cluster-class="{{ css({
           display: 'flex',
           boxSize: 'full',
@@ -39,28 +38,65 @@
         top: '4',
         left: '4',
         zIndex: 1000,
-        bgColor: 'bg.surface',
-        rounded: 'sm',
-        shadow: 'md',
-        p: '2',
+        display: 'flex',
+        flexDirection: {base: 'column', sm: 'row'},
+        alignItems: 'flex-start',
+        gap: '2',
     }) }}">
-        <label for="places-country" class="{{ css({
-            srOnly: true,
-        }) }}">{{ 'places.filter.country'|trans }}</label>
-        <select id="places-country"
-                data-places-target="country"
-                data-action="change->places#onCountryChange"
-                class="{{ css({
-                    color: 'fg',
-                    fontSize: 'sm',
-                    lineHeight: 'sm',
-                    cursor: 'pointer',
-                }) }}">
-            <option value="">{{ 'places.filter.all_countries'|trans }}</option>
-            {% for name, data in countries %}
-                <option value="{{ name }}">{{ name }} ({{ data.placesCount }})</option>
-            {% endfor %}
-        </select>
+        <div class="{{ css({
+            bgColor: 'bg.surface',
+            rounded: 'sm',
+            shadow: 'md',
+            p: '2',
+        }) }}">
+            <label for="places-country" class="{{ css({
+                srOnly: true,
+            }) }}">{{ 'places.filter.country'|trans }}</label>
+            <select id="places-country"
+                    data-testid="places-country-filter"
+                    data-places-target="country"
+                    data-action="change->places#onCountryChange"
+                    class="{{ css({
+                        color: 'fg',
+                        fontSize: 'sm',
+                        lineHeight: 'sm',
+                        cursor: 'pointer',
+                    }) }}">
+                <option value="">{{ 'places.filter.all_countries'|trans }}</option>
+                {% for filter in continent_filters %}
+                    <optgroup label="{{ filter.continent.toTranslatable|trans }}">
+                        {% for name, places_count in filter.countries %}
+                            <option value="{{ name }}">{{ name }} ({{ places_count }})</option>
+                        {% endfor %}
+                    </optgroup>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="{{ css({
+            bgColor: 'bg.surface',
+            rounded: 'sm',
+            shadow: 'md',
+            p: '2',
+        }) }}">
+            <label for="places-category" class="{{ css({
+                srOnly: true,
+            }) }}">{{ 'places.filter.category'|trans }}</label>
+            <select id="places-category"
+                    data-testid="places-category-filter"
+                    data-places-target="category"
+                    data-action="change->places#onCategoryChange"
+                    class="{{ css({
+                        color: 'fg',
+                        fontSize: 'sm',
+                        lineHeight: 'sm',
+                        cursor: 'pointer',
+                    }) }}">
+                <option value="">{{ 'places.filter.all_categories'|trans }}</option>
+                {% for filter in category_filters %}
+                    <option value="{{ filter.category.value }}">{{ filter.category.toTranslatable|trans }} ({{ filter.placesCount }})</option>
+                {% endfor %}
+            </select>
+        </div>
     </div>
     <button type="button" data-action="analytics-consent#open" class="{{ css({
         position: 'absolute',
@@ -76,15 +112,17 @@
         lineHeight: 'sm',
         cursor: 'pointer',
     }) }}">{{ 'analytics_consent.manage'|trans }}</button>
-    {{ ux_map(map, {
-        'data-places-target': 'map',
-        class: css({
-            position: 'absolute',
-            top: '0',
-            bottom: '0',
-            right: '0',
-            left: '0',
-        }),
-    }) }}
+    <template data-places-target="mapTemplate">
+        {{ ux_map(map, {
+            'data-places-target': 'map',
+            class: css({
+                position: 'absolute',
+                top: '0',
+                bottom: '0',
+                right: '0',
+                left: '0',
+            }),
+        }) }}
+    </template>
 </main>
 {% endblock %}
