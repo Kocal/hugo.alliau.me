@@ -56,16 +56,15 @@ final class PostORMRepository extends ServiceEntityRepository implements PostRep
     #[\Override]
     public function findLatestPublished(array $tags = []): array
     {
-        $qb = $this->getLatestPublishedQueryBuilder();
+        /** @var list<Post> $posts */
+        $posts = $this->getLatestPublishedQueryBuilder()
+            ->getQuery()
+            ->getResult();
 
-        if ($tags !== []) {
-            $qb->andWhere('CONTAINS(post.tags, :tags) = true')
-                ->setParameter('tags', $tags, Types::JSON);
-        }
-
-        $query = $qb->getQuery();
-
-        return $query->getResult();
+        return array_values(array_filter(
+            $posts,
+            static fn (Post $post): bool => array_diff($tags, $post->getTags()) === [],
+        ));
     }
 
     /**
@@ -79,9 +78,9 @@ final class PostORMRepository extends ServiceEntityRepository implements PostRep
 
         $nativeQuery = $this->getEntityManager()
             ->createNativeQuery(<<<SQL
-            SELECT DISTINCT JSONB_ARRAY_ELEMENTS_TEXT(tags) AS tag
-            FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()}
-            WHERE status = :status AND published_at <= :now
+            SELECT DISTINCT post_tag.value AS tag
+            FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()} AS post, JSON_EACH(post.tags) AS post_tag
+            WHERE post.status = :status AND post.published_at <= :now
 SQL
                 , $rsm)
             ->setParameter('status', PostStatus::PUBLISHED)
@@ -102,14 +101,11 @@ SQL
 
         $nativeQuery = $this->getEntityManager()
             ->createNativeQuery(<<<SQL
-            SELECT tag, COUNT(tag) AS occurrences
-            FROM (
-                SELECT JSONB_ARRAY_ELEMENTS_TEXT(tags) AS tag
-                FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()}
-                WHERE status = :status AND published_at <= :now
-            )
-            GROUP BY tag
-            ORDER BY occurrences DESC
+            SELECT post_tag.value AS tag, COUNT(*) AS occurrences
+            FROM {$this->getEntityManager()->getClassMetadata(Post::class)->getTableName()} AS post, JSON_EACH(post.tags) AS post_tag
+            WHERE post.status = :status AND post.published_at <= :now
+            GROUP BY post_tag.value
+            ORDER BY occurrences DESC, tag ASC
 SQL
                 , $rsm)
             ->setParameter('status', PostStatus::PUBLISHED)

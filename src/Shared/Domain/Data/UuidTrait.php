@@ -58,11 +58,6 @@ trait UuidTrait
         return $this->uuid->toRfc4122();
     }
 
-    public function toBinary(): string
-    {
-        return $this->uuid->toBinary();
-    }
-
     public function equals(self $to): bool
     {
         return $this->uuid->equals($to->uuid());

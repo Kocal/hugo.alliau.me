@@ -25,9 +25,7 @@ class Place implements CacheableEntity
     /**
      * @var array<PlaceType>
      */
-    #[ORM\Column(type: Types::JSON, enumType: PlaceType::class, options: [
-        'jsonb' => true,
-    ])]
+    #[ORM\Column(type: Types::JSON, enumType: PlaceType::class)]
     private array $types = [];
 
     #[ORM\Column]

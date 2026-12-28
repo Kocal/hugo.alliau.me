@@ -6,7 +6,7 @@ namespace App\Recipes\Infrastructure\EasyAdmin\Form;
 
 use App\Recipes\Domain\Data\RecipeContent;
 use App\Recipes\Infrastructure\Doctrine\DBAL\Type\RecipeContentType as RecipeContentDbalType;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\ConversionException;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
@@ -16,12 +16,12 @@ use Symfony\Component\Form\Exception\TransformationFailedException;
  */
 final readonly class RecipeContentTransformer implements DataTransformerInterface
 {
-    private PostgreSQLPlatform $platform;
+    private SQLitePlatform $platform;
 
     public function __construct(
         private RecipeContentDbalType $type = new RecipeContentDbalType(),
     ) {
-        $this->platform = new PostgreSQLPlatform();
+        $this->platform = new SQLitePlatform();
     }
 
     #[\Override]

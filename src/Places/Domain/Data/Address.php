@@ -32,9 +32,7 @@ class Address
     /**
      * @var array{0: float, 1: float }
      */
-    #[ORM\Column(type: Types::JSON, options: [
-        'jsonb' => true,
-    ])]
+    #[ORM\Column(type: Types::JSON)]
     #[Assert\Count(exactly: 2)]
     private array $coordinates = [0, 0];
 

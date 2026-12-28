@@ -7,7 +7,7 @@ services:
     environment:
       APP_SECRET: ${APP_SECRET}
       SERVER_NAME: ${SERVER_NAME}
-      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_URL: sqlite:////app/var/database/data_prod.db
       APP_DEFAULT_URI: ${APP_DEFAULT_URI}
       APP_HTTP_CACHE_ADAPTER: ${HTTP_CACHE_ADAPTER}
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
@@ -25,17 +25,7 @@ services:
 
     volumes:
       - ./var/storage:/app/var/storage:rw
-
-  ###> doctrine/doctrine-bundle ###
-  database:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_USER: ${POSTGRES_USER}
-    volumes:
-      - ./docker/db/data:/var/lib/postgresql/data:rw
-  ###< doctrine/doctrine-bundle ###
+      - database_data:/app/var/database:rw
 
   redis:
     image: "redis:alpine"
@@ -45,3 +35,6 @@ services:
 #    image: valkey/valkey:7.2-alpine
 #    volumes:
 #      - ./docker/valkey/data:/data:rw
+
+volumes:
+  database_data:

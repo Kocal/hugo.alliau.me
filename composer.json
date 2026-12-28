@@ -20,7 +20,6 @@
         "league/flysystem-async-aws-s3": "^3.0",
         "league/flysystem-bundle": "^3.7.1",
         "league/uri": ">=7.10.1",
-        "martin-georgiev/postgresql-for-doctrine": "^4.11",
         "phpdocumentor/reflection-docblock": "^6.0",
         "phpstan/phpdoc-parser": "^2.6.1",
         "predis/predis": "^3.8.2",

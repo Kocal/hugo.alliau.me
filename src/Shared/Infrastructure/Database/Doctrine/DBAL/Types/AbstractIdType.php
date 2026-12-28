@@ -18,14 +18,7 @@ abstract class AbstractIdType extends Type
     #[\Override]
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
-        if ($this->hasNativeGuidType($platform)) {
-            return $platform->getGuidTypeDeclarationSQL($column);
-        }
-
-        return $platform->getBinaryTypeDeclarationSQL([
-            'length' => 16,
-            'fixed' => true,
-        ]);
+        return $platform->getGuidTypeDeclarationSQL($column);
     }
 
     /**
@@ -55,10 +48,8 @@ abstract class AbstractIdType extends Type
     #[\Override]
     public function convertToDatabaseValue($value, AbstractPlatform $platform): ?string
     {
-        $toString = $this->hasNativeGuidType($platform) ? 'toRfc4122' : 'toBinary';
-
         if ($value instanceof Id) {
-            return $value->{$toString}();
+            return $value->toRfc4122();
         }
 
         if ($value === null || $value === '') {
@@ -70,7 +61,7 @@ abstract class AbstractIdType extends Type
         }
 
         try {
-            return $this->getIdClass()::fromString($value)->{$toString}();
+            return $this->getIdClass()::fromString($value)->toRfc4122();
         } catch (\InvalidArgumentException $invalidArgumentException) {
             throw ValueNotConvertible::new($value, $this->getName(), null, $invalidArgumentException);
         }
@@ -80,12 +71,4 @@ abstract class AbstractIdType extends Type
      * @return class-string<Id>
      */
     abstract protected function getIdClass(): string;
-
-    private function hasNativeGuidType(AbstractPlatform $platform): bool
-    {
-        return $platform->getGuidTypeDeclarationSQL([]) !== $platform->getStringTypeDeclarationSQL([
-            'fixed' => true,
-            'length' => 36,
-        ]);
-    }
 }
