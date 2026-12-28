@@ -5,7 +5,7 @@ My website, built with:
 - [Symfony 8.1](https://symfony.com/8)
 - [Vite](https://vite.dev/) with [Symfony Reprise](https://github.com/symfony/reprise)
 - [Symfony UX CSS](https://github.com/symfony/ux-css)
-- [PostgreSQL](https://www.postgresql.org/)
+- [SQLite](https://sqlite.org/)
 - [EasyAdminBundle](https://symfony.com/bundles/EasyAdminBundle/current/index.html)
 - [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
 - [FrankenPHP](https://frankenphp.dev/fr/)

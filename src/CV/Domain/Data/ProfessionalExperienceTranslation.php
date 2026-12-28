@@ -37,9 +37,7 @@ class ProfessionalExperienceTranslation
     /**
      * @var list<string>
      */
-    #[ORM\Column(type: Types::JSON, options: [
-        'jsonb' => true,
-    ])]
+    #[ORM\Column(type: Types::JSON)]
     private array $badges = [];
 
     public function getId(): ?int

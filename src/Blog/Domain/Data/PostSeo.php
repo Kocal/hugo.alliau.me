@@ -23,9 +23,7 @@ class PostSeo
     /**
      * @var list<string>
      */
-    #[ORM\Column(type: Types::JSON, options: [
-        'jsonb' => true,
-    ])]
+    #[ORM\Column(type: Types::JSON)]
     private array $dependencies = [];
 
     /**

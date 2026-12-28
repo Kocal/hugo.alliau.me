@@ -55,9 +55,7 @@ class Post implements CacheableEntity
     /**
      * @var list<string>
      */
-    #[ORM\Column(type: Types::JSON, options: [
-        'jsonb' => true,
-    ])]
+    #[ORM\Column(type: Types::JSON)]
     private array $tags = [];
 
     #[ORM\Embedded(class: PostSeo::class)]

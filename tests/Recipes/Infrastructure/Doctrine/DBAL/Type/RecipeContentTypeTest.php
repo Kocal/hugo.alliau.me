@@ -9,7 +9,7 @@ use App\Recipes\Domain\Data\RecipeContent;
 use App\Recipes\Domain\Data\Step;
 use App\Recipes\Domain\Data\Unit;
 use App\Recipes\Infrastructure\Doctrine\DBAL\Type\RecipeContentType;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\Exception\ValueNotConvertible;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -23,18 +23,18 @@ final class RecipeContentTypeTest extends TestCase
 {
     private RecipeContentType $type;
 
-    private PostgreSQLPlatform $platform;
+    private SQLitePlatform $platform;
 
     #[\Override]
     protected function setUp(): void
     {
         $this->type = new RecipeContentType();
-        $this->platform = new PostgreSQLPlatform();
+        $this->platform = new SQLitePlatform();
     }
 
-    public function testItDeclaresJsonb(): void
+    public function testItDeclaresAJsonColumn(): void
     {
-        $this->assertSame('JSONB', $this->type->getSQLDeclaration([], $this->platform));
+        $this->assertSame('CLOB', $this->type->getSQLDeclaration([], $this->platform));
     }
 
     public function testItRoundTrips(): void

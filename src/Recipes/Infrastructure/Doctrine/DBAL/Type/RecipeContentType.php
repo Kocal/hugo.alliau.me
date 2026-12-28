@@ -24,7 +24,7 @@ final class RecipeContentType extends Type
     #[\Override]
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
-        return 'JSONB';
+        return $platform->getJsonTypeDeclarationSQL($column);
     }
 
     #[\Override]
