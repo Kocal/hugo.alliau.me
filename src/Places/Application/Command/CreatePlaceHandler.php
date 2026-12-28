@@ -25,6 +25,7 @@ final readonly class CreatePlaceHandler
                 coordinates: $command->coordinates,
                 formattedAddress: $command->formattedAddress,
                 country: $command->country,
+                countryCode: $command->countryCode,
                 city: $command->city,
             ))
             ->setGoogleMapsUrl($command->googleMapsUrl)

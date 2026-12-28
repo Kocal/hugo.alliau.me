@@ -31,11 +31,11 @@ final class PlaceFiltersFactoryTest extends TestCase
     {
         $factory = new PlaceFiltersFactory();
         $places = [
-            $this->place('Japon', PlaceType::MUSEUM),
-            $this->place('Irlande', PlaceType::MUSEUM),
-            $this->place('Espagne', PlaceType::MUSEUM),
-            $this->place('Irlande', PlaceType::MUSEUM),
-            $this->place(null, PlaceType::MUSEUM),
+            $this->place('Japon', 'JP', PlaceType::MUSEUM),
+            $this->place('Irlande', null, PlaceType::MUSEUM),
+            $this->place('Espagne', 'ES', PlaceType::MUSEUM),
+            $this->place('Irlande', 'IE', PlaceType::MUSEUM),
+            $this->place(null, null, PlaceType::MUSEUM),
         ];
 
         $filters = $factory->continents($places);
@@ -56,10 +56,10 @@ final class PlaceFiltersFactoryTest extends TestCase
     {
         $factory = new PlaceFiltersFactory();
         $places = [
-            $this->place('Japon', PlaceType::RESTAURANT),
-            $this->place('Irlande', PlaceType::MUSEUM),
-            $this->place('Espagne', PlaceType::RESTAURANT),
-            $this->place('Espagne', PlaceType::RESTAURANT)->setAddress(null),
+            $this->place('Japon', 'JP', PlaceType::RESTAURANT),
+            $this->place('Irlande', 'IE', PlaceType::MUSEUM),
+            $this->place('Espagne', 'ES', PlaceType::RESTAURANT),
+            $this->place('Espagne', 'ES', PlaceType::RESTAURANT)->setAddress(null),
         ];
 
         $filters = $factory->categories($places);
@@ -70,7 +70,7 @@ final class PlaceFiltersFactoryTest extends TestCase
         ], $filters);
     }
 
-    private function place(?string $country, PlaceType $type): Place
+    private function place(?string $country, ?string $countryCode, PlaceType $type): Place
     {
         return new Place()
             ->setTypes([$type])
@@ -79,6 +79,7 @@ final class PlaceFiltersFactoryTest extends TestCase
                 coordinates: [0.0, 0.0],
                 formattedAddress: null,
                 country: $country,
+                countryCode: $countryCode,
                 city: null,
             ));
     }

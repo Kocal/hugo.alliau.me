@@ -26,20 +26,13 @@ enum Continent: string
     case OTHER = 'other';
 
     /**
-     * @param string $countryName In French, as imported from Google Places
+     * @param string|null $countryCode ISO 3166-1 alpha-2
      */
-    public static function fromCountryName(string $countryName): self
+    public static function fromCountryCode(?string $countryCode): self
     {
-        // Google's short name, where ICU says "État de la Cité du Vatican"
-        if ($countryName === 'Vatican') {
-            return self::EUROPE;
-        }
-
         foreach (self::cases() as $continent) {
-            foreach ($continent->countryCodes() as $countryCode) {
-                if (\Locale::getDisplayRegion('-' . $countryCode, 'fr') === $countryName) {
-                    return $continent;
-                }
+            if (in_array($countryCode, $continent->countryCodes(), true)) {
+                return $continent;
             }
         }
 

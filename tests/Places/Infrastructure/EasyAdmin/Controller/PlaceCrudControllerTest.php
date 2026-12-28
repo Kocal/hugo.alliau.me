@@ -64,6 +64,7 @@ final class PlaceCrudControllerTest extends WebTestCase
         $this->assertSame('N Seoul Tower', $address->getName());
         $this->assertSame('Seoul', $address->getCity());
         $this->assertSame('Corée du Sud', $address->getCountry());
+        $this->assertSame('KR', $address->getCountryCode());
         $this->assertSame('https://maps.gstatic.com/mapfiles/place_api/icons/v2/generic_pinlet.svg', $places[0]->getIconMaskUri());
         $this->assertSame([
             PlaceType::TOURIST_ATTRACTION,
@@ -121,6 +122,7 @@ final class PlaceCrudControllerTest extends WebTestCase
         $this->assertNotNull($address);
         $this->assertSame('Seoul', $address->getCity());
         $this->assertSame('Corée du Sud', $address->getCountry());
+        $this->assertNull($address->getCountryCode());
     }
 
     private function toGoogleJson(Autocomplete $autocomplete): string

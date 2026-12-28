@@ -63,7 +63,7 @@ final class ViewPlacesControllerTest extends WebTestCase
         $placeRepository->add(
             new Place()
                 ->setTypes([PlaceType::MUSEUM])
-                ->setAddress(Address::create('Musée national de Corée', [37.52, 126.98], null, 'Corée du Sud', 'Séoul'))
+                ->setAddress(Address::create('Musée national de Corée', [37.52, 126.98], null, 'Corée du Sud', 'KR', 'Séoul'))
         );
 
         $client = self::createClient();

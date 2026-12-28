@@ -19,6 +19,7 @@ final class CreatePlaceTest extends TestCase
             coordinates: [41, 3],
             formattedAddress: 'formattedAddress',
             country: 'country',
+            countryCode: 'FR',
             city: 'city',
             googleMapsUrl: 'googleMapsUrl',
             iconMaskUri: 'iconMaskUri',
@@ -29,6 +30,7 @@ final class CreatePlaceTest extends TestCase
         $this->assertSame([41, 3], $createPlace->coordinates);
         $this->assertSame('formattedAddress', $createPlace->formattedAddress);
         $this->assertSame('country', $createPlace->country);
+        $this->assertSame('FR', $createPlace->countryCode);
         $this->assertSame('city', $createPlace->city);
         $this->assertSame('googleMapsUrl', $createPlace->googleMapsUrl);
         $this->assertSame('iconMaskUri', $createPlace->iconMaskUri);

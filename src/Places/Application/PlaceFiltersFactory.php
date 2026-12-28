@@ -19,13 +19,16 @@ final readonly class PlaceFiltersFactory
     public function continents(iterable $places): array
     {
         $countries = [];
+        $countryCodes = [];
         foreach ($places as $place) {
-            $country = $place->getAddress()?->getCountry();
+            $address = $place->getAddress();
+            $country = $address?->getCountry();
             if ($country === null) {
                 continue;
             }
 
             $countries[$country] = ($countries[$country] ?? 0) + 1;
+            $countryCodes[$country] ??= $address->getCountryCode();
         }
 
         $collator = new \Collator('fr_FR');
@@ -33,7 +36,7 @@ final readonly class PlaceFiltersFactory
 
         $countriesByContinent = [];
         foreach ($countries as $country => $placesCount) {
-            $countriesByContinent[Continent::fromCountryName($country)->value][$country] = $placesCount;
+            $countriesByContinent[Continent::fromCountryCode($countryCodes[$country])->value][$country] = $placesCount;
         }
 
         $filters = [];

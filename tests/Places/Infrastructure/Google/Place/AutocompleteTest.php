@@ -60,6 +60,7 @@ final class AutocompleteTest extends TestCase
         $this->assertSame([37.5511694, 126.9882266], $createPlace->coordinates);
         $this->assertSame('105 Namsangongwon-gil, Yongsan District, Seoul, Corée du Sud', $createPlace->formattedAddress);
         $this->assertSame('Corée du Sud', $createPlace->country);
+        $this->assertSame('KR', $createPlace->countryCode);
         $this->assertSame('Seoul', $createPlace->city);
         $this->assertSame('https://maps.google.com/?cid=6699200636580889253', $createPlace->googleMapsUrl);
         $this->assertSame('https://maps.gstatic.com/mapfiles/place_api/icons/v2/generic_pinlet.svg', $createPlace->iconMaskUri);

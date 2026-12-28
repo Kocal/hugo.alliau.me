@@ -14,25 +14,25 @@ use function Symfony\Component\Translation\t;
 final class ContinentTest extends TestCase
 {
     /**
-     * @return iterable<string, array{string, Continent}>
+     * @return iterable<string, array{string|null, Continent}>
      */
     public static function provideCountries(): iterable
     {
-        yield 'Africa' => ['Maroc', Continent::AFRICA];
-        yield 'North America' => ['États-Unis', Continent::NORTH_AMERICA];
-        yield 'South America' => ['Brésil', Continent::SOUTH_AMERICA];
-        yield 'Antarctica' => ['Antarctique', Continent::ANTARCTICA];
-        yield 'Asia' => ['Corée du Sud', Continent::ASIA];
-        yield 'Europe' => ['Tchéquie', Continent::EUROPE];
-        yield 'Oceania' => ['Australie', Continent::OCEANIA];
-        yield 'a short name that ICU does not use' => ['Vatican', Continent::EUROPE];
-        yield 'an unknown country' => ['Atlantide', Continent::OTHER];
+        yield 'Africa' => ['MA', Continent::AFRICA];
+        yield 'North America' => ['US', Continent::NORTH_AMERICA];
+        yield 'South America' => ['BR', Continent::SOUTH_AMERICA];
+        yield 'Antarctica' => ['AQ', Continent::ANTARCTICA];
+        yield 'Asia' => ['KR', Continent::ASIA];
+        yield 'Europe' => ['CZ', Continent::EUROPE];
+        yield 'Oceania' => ['AU', Continent::OCEANIA];
+        yield 'an unknown code' => ['ZZ', Continent::OTHER];
+        yield 'no code' => [null, Continent::OTHER];
     }
 
     #[DataProvider('provideCountries')]
-    public function testFromCountryName(string $countryName, Continent $expected): void
+    public function testFromCountryCode(?string $countryCode, Continent $expected): void
     {
-        $continent = Continent::fromCountryName($countryName);
+        $continent = Continent::fromCountryCode($countryCode);
 
         $this->assertSame($expected, $continent);
     }

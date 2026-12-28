@@ -26,6 +26,7 @@ final class CreatePlaceHandlerTest extends TestCase
             coordinates: [41, 3],
             formattedAddress: 'formattedAddress',
             country: 'country',
+            countryCode: 'FR',
             city: 'city',
             googleMapsUrl: 'googleMapsUrl',
             iconMaskUri: 'iconMaskUri',
@@ -43,6 +44,7 @@ final class CreatePlaceHandlerTest extends TestCase
         $this->assertSame([41, 3], $address->getCoordinates());
         $this->assertSame('formattedAddress', $address->getFormattedAddress());
         $this->assertSame('country', $address->getCountry());
+        $this->assertSame('FR', $address->getCountryCode());
         $this->assertSame('city', $address->getCity());
         $this->assertSame('googleMapsUrl', $place->getGoogleMapsUrl());
         $this->assertSame('iconMaskUri', $place->getIconMaskUri());
