@@ -27,9 +27,11 @@ final class Autocomplete
     public function toCreatePlace(): CreatePlace
     {
         $country = null;
+        $countryCode = null;
         foreach ($this->addressComponents as $addressComponent) {
             if (in_array('country', $addressComponent->types, true)) {
                 $country = $addressComponent->longText;
+                $countryCode = $addressComponent->shortText;
                 break;
             }
         }
@@ -59,6 +61,7 @@ final class Autocomplete
             ],
             formattedAddress: $this->formattedAddress,
             country: $country,
+            countryCode: $countryCode,
             city: $city,
             googleMapsUrl: $this->googleMapsURI,
             iconMaskUri: $this->svgIconMaskURI,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Places\Infrastructure\Symfony\Controller;
 
-use App\Places\Application\CountryFactory;
+use App\Places\Application\PlaceFiltersFactory;
 use App\Places\Domain\Data\Route as RoutePlaces;
 use App\Places\Domain\Repository\PlaceRepository;
 use App\Shared\Infrastructure\Symfony\HttpCache\CacheableResponseTrait;
@@ -34,7 +34,7 @@ final class ViewPlacesController extends AbstractController
     public function __invoke(
         Request $request,
         PlaceRepository $placeRepository,
-        CountryFactory $countryFactory,
+        PlaceFiltersFactory $placeFiltersFactory,
         LoggerInterface $logger
     ): Response {
         $latestPlace = $placeRepository->getOneLatestUpdated();
@@ -76,13 +76,15 @@ final class ViewPlacesController extends AbstractController
                     'icon_mask_uri' => $place->getIconMaskUri(),
                     'country' => $place->getAddress()
                         ->getCountry(),
+                    'category' => $place->getCategory()->value,
                 ]
             ));
         }
 
         return $this->render('places/home.html.twig', [
             'map' => $map,
-            'countries' => $countryFactory->fromPlaces($places),
+            'continent_filters' => $placeFiltersFactory->continents($places),
+            'category_filters' => $placeFiltersFactory->categories($places),
         ], $response);
     }
 }

@@ -240,12 +240,37 @@ cv:
         backend: Backend
         frontend: Frontend
         web_perfs: Web perfs
+continent:
+    africa: Africa
+    north_america: North America
+    south_america: South America
+    antarctica: Antarctica
+    asia: Asia
+    europe: Europe
+    oceania: Oceania
+    other: Other
+place_category:
+    lodging: Lodging
+    worship: Places of worship
+    museum: Museums
+    shopping: Shops
+    restaurant: Restaurants
+    cafe: Cafés and bakeries
+    bar: Bars
+    leisure: Leisure
+    nature: Nature and parks
+    transport: Transport
+    sight: Sights and monuments
+    neighborhood: Neighborhoods
+    other: Other
 places:
     title: My favorite places
     meta_description: My favorite places around the world!
     filter:
         country: Country
         all_countries: All countries
+        category: Place type
+        all_categories: All types
 quantity:
     range: "{min} to {max}"
 recipe_type:

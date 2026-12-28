@@ -76,6 +76,7 @@ class PlaceCrudController extends AbstractCrudController
         yield TextField::new('address.name');
         yield TextField::new('address.formattedAddress');
         yield TextField::new('address.country');
+        yield TextField::new('address.countryCode');
         yield TextField::new('address.city');
         yield ArrayField::new('address.coordinates')->onlyOnForms();
     }

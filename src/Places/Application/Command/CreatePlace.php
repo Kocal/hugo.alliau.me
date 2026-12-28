@@ -17,6 +17,7 @@ final readonly class CreatePlace
         public array $coordinates,
         public string|null $formattedAddress,
         public string|null $country,
+        public string|null $countryCode,
         public string|null $city,
         public string|null $googleMapsUrl,
         public string|null $iconMaskUri,

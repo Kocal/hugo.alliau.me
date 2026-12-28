@@ -18,6 +18,7 @@ final class AddressTest extends TestCase
             coordinates: [41, 3],
             formattedAddress: 'formattedAddress',
             country: 'country',
+            countryCode: 'FR',
             city: 'city',
         );
 
@@ -25,6 +26,7 @@ final class AddressTest extends TestCase
         $this->assertSame([41, 3], $address->getCoordinates());
         $this->assertSame('formattedAddress', $address->getFormattedAddress());
         $this->assertSame('country', $address->getCountry());
+        $this->assertSame('FR', $address->getCountryCode());
         $this->assertSame('city', $address->getCity());
     }
 }

@@ -24,6 +24,12 @@ class Address
     private ?string $country = null;
 
     /**
+     * ISO 3166-1 alpha-2
+     */
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $countryCode = null;
+
+    /**
      * @var array{0: float, 1: float }
      */
     #[ORM\Column(type: Types::JSON, options: [
@@ -40,6 +46,7 @@ class Address
         array $coordinates,
         ?string $formattedAddress,
         ?string $country,
+        ?string $countryCode,
         ?string $city,
     ): self {
         return new self()
@@ -47,6 +54,7 @@ class Address
             ->setCoordinates($coordinates)
             ->setFormattedAddress($formattedAddress)
             ->setCountry($country)
+            ->setCountryCode($countryCode)
             ->setCity($city);
     }
 
@@ -94,6 +102,18 @@ class Address
     public function setCountry(?string $country): static
     {
         $this->country = $country;
+
+        return $this;
+    }
+
+    public function getCountryCode(): ?string
+    {
+        return $this->countryCode;
+    }
+
+    public function setCountryCode(?string $countryCode): static
+    {
+        $this->countryCode = $countryCode;
 
         return $this;
     }
