@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import "../leaflet_global.js";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import "leaflet.markercluster/dist/MarkerCluster.css";
-import { filterPlaces } from "../places/filter_places.js";
+import { filterPlaces, placesToFit } from "../places/filter_places.js";
 import { formatMapViewHash, parseMapViewHash, toMapViewState } from "../places/map_view_state.js";
 import { markerIconHtml } from "../places/marker_icon.js";
 import { minZoomFillingHeight } from "../places/min_zoom.js";
@@ -23,13 +23,6 @@ export default class extends Controller {
     }
 
     disconnect() {
-        this.mapTarget.removeEventListener("ux:map:pre-connect", this._onMapPreConnect);
-        this.mapTarget.removeEventListener("ux:map:connect", this._onMapConnect);
-        this.mapTarget.removeEventListener(
-            "ux:map:marker:before-create",
-            this._onMarkerBeforeCreate,
-        );
-        this.mapTarget.removeEventListener("ux:map:marker:after-create", this._onMarkerAfterCreate);
         this.mapTarget.remove();
     }
 
@@ -57,7 +50,6 @@ export default class extends Controller {
     _onMapConnect = (event) => {
         const { map, L } = event.detail;
         this.map = map;
-        this.L = L;
 
         map.on("resize", () => map.setMinZoom(minZoomFillingHeight(map.getSize().y)));
 
@@ -132,14 +124,16 @@ export default class extends Controller {
     }
 
     _fitSelection() {
-        const country = this.countryTarget.value;
-        const category = this.categoryTarget.value;
-        const matching = filterPlaces(this.places, { country, category });
-        const places = matching.length > 0 ? matching : filterPlaces(this.places, { country });
+        const places = placesToFit(this.places, {
+            country: this.countryTarget.value,
+            category: this.categoryTarget.value,
+        });
 
         if (places.length === 0) return;
 
-        const bounds = this.L.latLngBounds(places.map(({ marker }) => marker.getLatLng()));
-        this.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        this.map.fitBounds(
+            places.map(({ marker }) => marker.getLatLng()),
+            { padding: [40, 40], maxZoom: 15 },
+        );
     }
 }

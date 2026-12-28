@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterPlaces } from "./filter_places.js";
+import { filterPlaces, placesToFit } from "./filter_places.js";
 
 const louvre = { country: "France", category: "museum" };
 const bistro = { country: "France", category: "restaurant" };
@@ -22,5 +22,25 @@ describe("filterPlaces", () => {
         const filtered = filterPlaces(places, filters);
 
         expect(filtered).toEqual(expected);
+    });
+});
+
+describe("placesToFit", () => {
+    it.each([
+        [
+            "the places matching both filters",
+            { country: "France", category: "restaurant" },
+            [bistro],
+        ],
+        [
+            "the places of the country when none has the category",
+            { country: "Japon", category: "museum" },
+            [ramen],
+        ],
+        ["nothing when the country has no place", { country: "Italie", category: "museum" }, []],
+    ])("returns %s", (_label, filters, expected) => {
+        const fitted = placesToFit(places, filters);
+
+        expect(fitted).toEqual(expected);
     });
 });

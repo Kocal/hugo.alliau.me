@@ -12,6 +12,20 @@
     <meta name="turbo-cache-control" content="no-cache">
 {% endblock %}
 
+{% set filter_class = css({
+    bgColor: 'bg.surface',
+    rounded: 'sm',
+    shadow: 'md',
+    p: '2',
+}) %}
+
+{% set filter_select_class = css({
+    color: 'fg',
+    fontSize: 'sm',
+    lineHeight: 'sm',
+    cursor: 'pointer',
+}) %}
+
 {% block main %}
 <main class="{{ css({
     flex: '1',
@@ -43,12 +57,7 @@
         alignItems: 'flex-start',
         gap: '2',
     }) }}">
-        <div class="{{ css({
-            bgColor: 'bg.surface',
-            rounded: 'sm',
-            shadow: 'md',
-            p: '2',
-        }) }}">
+        <div class="{{ filter_class }}">
             <label for="places-country" class="{{ css({
                 srOnly: true,
             }) }}">{{ 'places.filter.country'|trans }}</label>
@@ -56,12 +65,7 @@
                     data-testid="places-country-filter"
                     data-places-target="country"
                     data-action="change->places#onCountryChange"
-                    class="{{ css({
-                        color: 'fg',
-                        fontSize: 'sm',
-                        lineHeight: 'sm',
-                        cursor: 'pointer',
-                    }) }}">
+                    class="{{ filter_select_class }}">
                 <option value="">{{ 'places.filter.all_countries'|trans }}</option>
                 {% for filter in continent_filters %}
                     <optgroup label="{{ filter.continent.toTranslatable|trans }}">
@@ -72,12 +76,7 @@
                 {% endfor %}
             </select>
         </div>
-        <div class="{{ css({
-            bgColor: 'bg.surface',
-            rounded: 'sm',
-            shadow: 'md',
-            p: '2',
-        }) }}">
+        <div class="{{ filter_class }}">
             <label for="places-category" class="{{ css({
                 srOnly: true,
             }) }}">{{ 'places.filter.category'|trans }}</label>
@@ -85,12 +84,7 @@
                     data-testid="places-category-filter"
                     data-places-target="category"
                     data-action="change->places#onCategoryChange"
-                    class="{{ css({
-                        color: 'fg',
-                        fontSize: 'sm',
-                        lineHeight: 'sm',
-                        cursor: 'pointer',
-                    }) }}">
+                    class="{{ filter_select_class }}">
                 <option value="">{{ 'places.filter.all_categories'|trans }}</option>
                 {% for filter in category_filters %}
                     <option value="{{ filter.category.value }}">{{ filter.category.toTranslatable|trans }} ({{ filter.placesCount }})</option>
